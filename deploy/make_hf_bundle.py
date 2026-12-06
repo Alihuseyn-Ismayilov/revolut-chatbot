@@ -31,18 +31,8 @@ Not affiliated with Revolut. Source and docs: https://github.com/Alihuseyn-Ismay
 """
 
 # The free "Gradio" SDK runs `python app.py`: fetch the private dataset, then serve the FastAPI app on 7860.
-APP_PY = """import subprocess
-import sys
-
-import uvicorn
-
-# DATA_REPO (variable) + HF_TOKEN (secret) are read from the environment; skipped if the data is already there
-subprocess.run([sys.executable, "scripts/fetch_data.py"], check=True)
-
-from server import app  # noqa: E402  (builds the vector index on startup)
-
-# ZeroGPU hardware refuses to start unless a @spaces.GPU function exists. We never use the GPU
-# (CPU embeddings), so register a no-op one when the `spaces` package is present.
+APP_PY = """# ZeroGPU hardware needs `spaces` imported BEFORE torch and at least one @spaces.GPU function.
+# We never use the GPU (CPU embeddings), so register a no-op one when the package is present.
 try:
     import spaces
 
@@ -51,6 +41,16 @@ try:
         return None
 except Exception:
     pass
+
+import subprocess
+import sys
+
+import uvicorn
+
+# DATA_REPO (variable) + HF_TOKEN (secret) are read from the environment; skipped if the data is already there
+subprocess.run([sys.executable, "scripts/fetch_data.py"], check=True)
+
+from server import app  # noqa: E402  (builds the vector index on startup)
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=7860)

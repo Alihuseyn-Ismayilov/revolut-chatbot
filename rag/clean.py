@@ -113,6 +113,8 @@ def run() -> pd.DataFrame:
 
 
 def load_clean() -> pd.DataFrame:
+    if not CLEAN_PATH.exists():          # fresh checkout / new deploy: build it from the raw spreadsheet
+        return run()
     return pd.read_json(CLEAN_PATH, lines=True)
 
 

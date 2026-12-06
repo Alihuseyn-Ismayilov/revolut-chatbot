@@ -1,3 +1,27 @@
+# Deploy the backend on Render (free) - `render.yaml`
+
+The repo contains a Render Blueprint, so the service is created from the repo with one click.
+Render builds from GitHub `main`: it installs CPU torch, downloads the private dataset (needs `DATA_REPO` + `HF_TOKEN`), builds the vector index and starts uvicorn.
+
+1. Private dataset on Hugging Face: https://huggingface.co/new-dataset -> `revolut-faq-data` (**Private**) -> upload `scraped_revolut_personal_data.xlsx`; create a read token at https://huggingface.co/settings/tokens.
+2. https://dashboard.render.com/blueprint/new?repo=https://github.com/Alihuseyn-Ismayilov/revolut-chatbot -> service name `revolut-chatbot` -> fill the prompted variables:
+
+| Variable | Value |
+|---|---|
+| `DATA_REPO` | `<hf-user>/revolut-faq-data` |
+| `HF_TOKEN` | the read token |
+| `GEMINI_API_KEY` | your (new) Gemini key |
+| `ALLOWED_ORIGINS` | your frontend URL, e.g. `https://revolut-chatbot.pages.dev` |
+| `APP_PASSWORD` | optional access code |
+
+3. After the first deploy: `https://revolut-chatbot.onrender.com/api/health`. Then set `VITE_API_URL=https://revolut-chatbot.onrender.com` on the Cloudflare Pages project and redeploy it.
+
+Free-plan notes: 512 MB RAM (the app uses ~300 MB), the service sleeps after 15 min idle and takes about a minute to wake, and the per-IP rate limit plus the answer cache protect the Gemini free quota.
+
+---
+
+# Alternative: Hugging Face Space
+
 # Deploy: Cloudflare Pages (frontend) + Hugging Face Space (backend)
 
 ```

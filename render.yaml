@@ -1,0 +1,36 @@
+# Render Blueprint: backend API only (the React frontend is hosted separately, e.g. Cloudflare Pages).
+services:
+  - type: web
+    name: revolut-chatbot
+    runtime: python
+    plan: free
+    branch: main
+    healthCheckPath: /api/health
+    buildCommand: >-
+      pip install --upgrade pip &&
+      pip install torch --index-url https://download.pytorch.org/whl/cpu &&
+      pip install -r requirements.txt &&
+      python scripts/fetch_data.py &&
+      python -c "from rag.pipeline import RagPipeline; RagPipeline().retrieve('warm up')"
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: HF_HOME                  # keep the downloaded embedding model inside the built project dir
+        value: /opt/render/project/src/.cache/huggingface
+      - key: OMP_NUM_THREADS          # keep memory low on the 512 MB free instance
+        value: "1"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: DATA_REPO                # private HF dataset holding scraped_revolut_personal_data.xlsx
+        sync: false
+      - key: HF_TOKEN                 # read token for that dataset
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS          # e.g. https://revolut-chatbot.pages.dev
+        sync: false
+      - key: APP_PASSWORD             # optional access code
+        sync: false

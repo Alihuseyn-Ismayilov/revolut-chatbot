@@ -1,0 +1,1467 @@
+[
+ {
+  "id": "g000",
+  "query": "I forgot my passcode and can't get into the app",
+  "expected_topics": [
+   "Difficulty logging in",
+   "Change passcode"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g001",
+  "query": "how do i change my phone number on my account",
+  "expected_topics": [
+   "Change my phone number"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g002",
+  "query": "my phone got stolen, what should I do about my revolut account",
+  "expected_topics": [
+   "Lost or stolen device"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g003",
+  "query": "how can I verify who I am so I can use the app",
+  "expected_topics": [
+   "Verify my identity",
+   "I'm unable to verify my identity"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g004",
+  "query": "my ID document keeps getting rejected",
+  "expected_topics": [
+   "I'm unable to verify my identity"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g005",
+  "query": "what documents count as proof of address",
+  "expected_topics": [
+   "Accepted proof of address documents",
+   "How do I provide proof of address?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g006",
+  "query": "I got married and need to update my surname",
+  "expected_topics": [
+   "Change my name"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g007",
+  "query": "I moved house, update my address",
+  "expected_topics": [
+   "Change my address"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g008",
+  "query": "how do I permanently delete my account",
+  "expected_topics": [
+   "How do I close my account?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g009",
+  "query": "I want to talk to a real person at customer support",
+  "expected_topics": [
+   "How to contact Revolut Support"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g010",
+  "query": "can I log in with my fingerprint",
+  "expected_topics": [
+   "Sign in with face ID or fingerprint"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g011",
+  "query": "what are passkeys",
+  "expected_topics": [
+   "What are passkeys?"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g012",
+  "query": "block myself from gambling merchants",
+  "expected_topics": [
+   "How does the gambling block work?",
+   "When to put gambling controls in place"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g013",
+  "query": "how can I hide my balance on the home screen",
+  "expected_topics": [
+   "Hidden balance feature"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g014",
+  "query": "how do I change the language of the app",
+  "expected_topics": [
+   "Switching languages in the app"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g015",
+  "query": "I created two accounts by mistake",
+  "expected_topics": [
+   "Duplicate account"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g016",
+  "query": "how do I request a copy of all the data you hold on me",
+  "expected_topics": [
+   "How to download a subject access request document"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g017",
+  "query": "where can I get a confirmation that I have an account with you",
+  "expected_topics": [
+   "Download your account confirmation"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g018",
+  "query": "how do I change my username tag for sending money",
+  "expected_topics": [
+   "Change my Revtag"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g019",
+  "query": "what do I get with the Metal plan",
+  "expected_topics": [
+   "Metal plan"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g020",
+  "query": "how much does the Premium subscription cost per month",
+  "expected_topics": [
+   "Premium plan"
+  ],
+  "tag": "fact",
+  "must_contain": "8\\.99",
+  "oos": false
+ },
+ {
+  "id": "g021",
+  "query": "how do I go back to the free plan",
+  "expected_topics": [
+   "Downgrading your paid plan"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g022",
+  "query": "can I buy a subscription as a present for my friend",
+  "expected_topics": [
+   "Gifting a paid plan",
+   "Sending paid plan gifts"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g023",
+  "query": "do paid plans come with a VPN",
+  "expected_topics": [
+   "NordVPN"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g024",
+  "query": "is there a meditation app included in my plan",
+  "expected_topics": [
+   "Headspace"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g025",
+  "query": "when will my next plan payment be taken",
+  "expected_topics": [
+   "Next payment date for your paid plan"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g026",
+  "query": "I missed my subscription payment how do I pay it",
+  "expected_topics": [
+   "Pay for your missed plan payment"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g027",
+  "query": "how do I get sleep tracking premium from revolut",
+  "expected_topics": [
+   "Sleep Cycle"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g028",
+  "query": "what are partner benefits",
+  "expected_topics": [
+   "What are partner benefits?"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g029",
+  "query": "I think I've been scammed, what do I do now",
+  "expected_topics": [
+   "What should I do if I've been a victim of fraud?",
+   "How to report a suspicious call, email, link, or text"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g030",
+  "query": "someone phoned me claiming to be from the bank asking me to move my money",
+  "expected_topics": [
+   "An urgent call out of the blue?",
+   "How can I keep my account safe from fraud?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g031",
+  "query": "will I get my money back if I was tricked into sending a payment",
+  "expected_topics": [
+   "Authorised Push Payment fraud reimbursement",
+   "APP fraud reimbursement eligibility",
+   "Authorised Push Payment fraud reimbursement requirements"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g032",
+  "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+  "expected_topics": [
+   "Authorised Push Payment fraud reimbursement requirements",
+   "APP fraud reimbursement eligibility",
+   "Authorised Push Payment fraud reimbursement",
+   "Authorised Push Payment fraud reimbursement exclusions"
+  ],
+  "tag": "fact",
+  "must_contain": "120,000",
+  "oos": false
+ },
+ {
+  "id": "g033",
+  "query": "is my money safe if revolut goes bust",
+  "expected_topics": [
+   "What will happen to my funds if Revolut goes bankrupt?",
+   "How does Revolut keep my money safe?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g034",
+  "query": "my account was closed without warning",
+  "expected_topics": [
+   "My account was restricted or closed",
+   "Understanding the account review process"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g035",
+  "query": "revolut app not supported on my rooted phone",
+  "expected_topics": [
+   "Security risks of root access",
+   "Why is the Revolut app no longer supported on my device?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g036",
+  "query": "a stranger online asked me to send money for an investment with great returns",
+  "expected_topics": [
+   "Looking for a high return?",
+   "Met someone new online?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g037",
+  "query": "what is Street Mode",
+  "expected_topics": [
+   "Getting started with Street Mode"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g038",
+  "query": "report a cash machine withdrawal I did not make",
+  "expected_topics": [
+   "Report a fraudulent ATM withdrawal"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g039",
+  "query": "can I get a Visa card instead of Mastercard",
+  "expected_topics": [
+   "Can I choose between Mastercard and Visa?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g040",
+  "query": "my new card never arrived",
+  "expected_topics": [
+   "I ordered a card and it didn't arrive"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g041",
+  "query": "how do I temporarily lock my card",
+  "expected_topics": [
+   "Freeze a card"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g042",
+  "query": "I want to cap how much I spend per month on my card",
+  "expected_topics": [
+   "Setting a monthly spending limit"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g043",
+  "query": "where can I see my card PIN",
+  "expected_topics": [
+   "Finding the card PIN"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g044",
+  "query": "a cash machine kept my card",
+  "expected_topics": [
+   "My card has been swallowed by an ATM"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g045",
+  "query": "apple pay won't accept my revolut card",
+  "expected_topics": [
+   "I can't add my card to Apple Pay"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g046",
+  "query": "what is a disposable card for online shopping",
+  "expected_topics": [
+   "What is a virtual card?",
+   "Creating a virtual card"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g047",
+  "query": "my card is about to expire how do I get a new one",
+  "expected_topics": [
+   "What should I do if my card is expiring soon?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g048",
+  "query": "my card was stolen",
+  "expected_topics": [
+   "My card was stolen. What should I do?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g049",
+  "query": "how many cards can I have at the same time",
+  "expected_topics": [
+   "Maximum active cards"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g050",
+  "query": "send my card to my work address instead",
+  "expected_topics": [
+   "Can I order my card to a different address?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g051",
+  "query": "how much does a physical card cost to order",
+  "expected_topics": [
+   "What are the fees for ordering a card?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g052",
+  "query": "how do I earn points with the IHG hotel card",
+  "expected_topics": [
+   "What is the IHG x Revolut Co-Branded Card?",
+   "What transactions earn points and other rewards?",
+   "How does my IHG membership work?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g053",
+  "query": "why was my payment declined when I definitely have enough money",
+  "expected_topics": [
+   "Why was my card payment declined if I have enough funds?",
+   "My card payment was declined"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g054",
+  "query": "how much cash can I take out of an ATM for free",
+  "expected_topics": [
+   "Cash withdrawal limits and fees",
+   "Fees for cash withdrawals"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g055",
+  "query": "do you charge me when I pay in another currency abroad",
+  "expected_topics": [
+   "Fees for card payments in a foreign currency"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g056",
+  "query": "there is a transaction on my statement I don't recognise, how do I dispute it",
+  "expected_topics": [
+   "Dispute a card payment",
+   "Report a card payment as a scam or fraud"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g057",
+  "query": "what is 3DS and why do I have to approve payments",
+  "expected_topics": [
+   "What is 3D Secure?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g058",
+  "query": "tap to pay isn't working in shops",
+  "expected_topics": [
+   "Why aren't my contactless payments working?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g059",
+  "query": "how do I cancel a recurring subscription charge from a company",
+  "expected_topics": [
+   "How to manage subscription payments to merchants",
+   "How do I block and unblock a merchant?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g060",
+  "query": "a merchant asked me whether to pay in pounds or the local currency",
+  "expected_topics": [
+   "What is Dynamic Currency Conversion (DCC)?",
+   "What currency will I be charged in?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g061",
+  "query": "the shop hasn't refunded me",
+  "expected_topics": [
+   "Problems with a refund"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g062",
+  "query": "status of my chargeback",
+  "expected_topics": [
+   "Update on my chargeback case"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g063",
+  "query": "why was a hold placed on my card at the petrol station",
+  "expected_topics": [
+   "Card verification and pre-authorisation"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g064",
+  "query": "what is revolut pay",
+  "expected_topics": [
+   "What is Revolut Pay?"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g065",
+  "query": "my atm withdrawal is stuck pending",
+  "expected_topics": [
+   "Why is my ATM withdrawal pending?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g066",
+  "query": "which currencies can I spend with my card",
+  "expected_topics": [
+   "What currencies are supported for spending?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g067",
+  "query": "when does my monthly atm allowance reset",
+  "expected_topics": [
+   "When does my ATM withdrawal limit reset?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g068",
+  "query": "how do I convert pounds to euros in the app",
+  "expected_topics": [
+   "How do I exchange money?",
+   "Currency exchange fees and limits"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g069",
+  "query": "exchange automatically when the rate reaches a level I choose",
+  "expected_topics": [
+   "Currency exchange orders"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g070",
+  "query": "are there extra fees for exchanging currency on the weekend",
+  "expected_topics": [
+   "Currency exchange fees and limits",
+   "What exchange rates does Revolut offer?",
+   "Currency exchange orders"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g071",
+  "query": "why is my balance below zero",
+  "expected_topics": [
+   "Why is my balance now negative?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g072",
+  "query": "how do I download a statement for my euro account",
+  "expected_topics": [
+   "Download an account statement for a specific currency"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g073",
+  "query": "what is a pocket and how do I use it",
+  "expected_topics": [
+   "Getting started with Pockets"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g074",
+  "query": "round up my purchases and save the change",
+  "expected_topics": [
+   "Spare change round ups"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g075",
+  "query": "how can my 14 year old get a revolut account",
+  "expected_topics": [
+   "How to open a Revolut - Kids & Teens account",
+   "Managing a Revolut - Kids & Teens account"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g076",
+  "query": "what interest do I earn on savings",
+  "expected_topics": [
+   "Earning interest with Savings",
+   "How to calculate interest on Savings accounts",
+   "Getting started with Savings"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g077",
+  "query": "do I have to pay tax on interest from my savings",
+  "expected_topics": [
+   "Tax on Savings"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g078",
+  "query": "open an account together with my partner",
+  "expected_topics": [
+   "Setting up a Joint account"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g079",
+  "query": "is revolut a bank in the UK now",
+  "expected_topics": [
+   "Why is Revolut becoming a bank in the UK?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g080",
+  "query": "will my account number and sort code change after the move to the bank",
+  "expected_topics": [
+   "Will my account details change after my account is moved?",
+   "What will happen to my account when it's moved?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g081",
+  "query": "what happens to my joint account when it is moved to revolut bank",
+  "expected_topics": [
+   "What will happen to my Joint account?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g082",
+  "query": "link my account from another bank to see everything in one place",
+  "expected_topics": [
+   "How do I link an external account to Revolut?",
+   "Manage my external linked accounts in Revolut"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g083",
+  "query": "what is open banking",
+  "expected_topics": [
+   "What is Open Banking and how does it work?"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g084",
+  "query": "see a breakdown of where my money goes each month",
+  "expected_topics": [
+   "How can I see my spending and income analytics?",
+   "What is the analytics dashboard?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g085",
+  "query": "what is revolut pro for freelancers",
+  "expected_topics": [
+   "What is Revolut Pro and is it free?",
+   "Who can use Revolut Pro and how do I get started?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g086",
+  "query": "take money out of my savings",
+  "expected_topics": [
+   "Withdraw from your Savings account"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g087",
+  "query": "I can't see my vaults anymore",
+  "expected_topics": [
+   "I can't find my Vaults"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g088",
+  "query": "how long does it take for a transfer to another bank to arrive",
+  "expected_topics": [
+   "Timeframes for transfers"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g089",
+  "query": "send money to a friend who also has revolut",
+  "expected_topics": [
+   "Send or request money from other Revolut customers",
+   "Revtags"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g090",
+  "query": "I sent money to the wrong person",
+  "expected_topics": [
+   "I sent a transfer to the wrong Revolut customer",
+   "I want to cancel a bank transfer"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g091",
+  "query": "my payment to a bank account is stuck",
+  "expected_topics": [
+   "Why is my transfer to a bank account still pending?",
+   "Locate outbound transfer sent from Revolut"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g092",
+  "query": "which IBAN or account number do I give to someone who wants to pay me",
+  "expected_topics": [
+   "What account details should I use for incoming transfers?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g093",
+  "query": "share a link so someone can pay me",
+  "expected_topics": [
+   "Sending and requesting money with a payment link",
+   "Requesting money with a payment link",
+   "Revolut.me link"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g094",
+  "query": "schedule a payment to go out next week",
+  "expected_topics": [
+   "Schedule a transfer"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g095",
+  "query": "pay my rent automatically every month with a direct debit",
+  "expected_topics": [
+   "Setting up a Direct Debit",
+   "Manage Direct Debits"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g096",
+  "query": "how do we split a restaurant bill between friends",
+  "expected_topics": [
+   "How to split a bill with another Revolut customer",
+   "What is Group Bills?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g097",
+  "query": "the recipient got less money than I sent",
+  "expected_topics": [
+   "Why did my recipient receive less money?",
+   "Why was my transfer sent via an intermediary bank?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g098",
+  "query": "how do I cancel a bank transfer I just made",
+  "expected_topics": [
+   "I want to cancel a bank transfer"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g099",
+  "query": "is there a limit when sending money to other revolut users",
+  "expected_topics": [
+   "Limits for transfers to other Revolut customers"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g100",
+  "query": "send money to a visa card",
+  "expected_topics": [
+   "Transferring funds to an external card",
+   "Which countries can I send a card transfer to?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g101",
+  "query": "how do I buy bitcoin",
+  "expected_topics": [
+   "Buy and sell crypto"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g102",
+  "query": "what does it cost to trade crypto",
+  "expected_topics": [
+   "Fees for trading crypto"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g103",
+  "query": "move my coins to my own hardware wallet",
+  "expected_topics": [
+   "Send (withdraw) crypto to an external address",
+   "Add a new wallet to withdraw crypto"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g104",
+  "query": "my crypto deposit hasn't shown up",
+  "expected_topics": [
+   "Pending crypto deposits",
+   "Can't see my deposit in-app",
+   "Failed crypto deposits"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g105",
+  "query": "why was a token removed from the app",
+  "expected_topics": [
+   "Crypto delisting"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g106",
+  "query": "earn rewards by staking ethereum",
+  "expected_topics": [
+   "How does crypto staking work?",
+   "Stake and unstake crypto"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g107",
+  "query": "do I owe taxes on crypto gains",
+  "expected_topics": [
+   "Taxes on crypto",
+   "Koinly crypto tax reports"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g108",
+  "query": "minimum amount for crypto collections",
+  "expected_topics": [
+   "Crypto collections"
+  ],
+  "tag": "fact",
+  "must_contain": "[Mm]inimum investment",
+  "oos": false
+ },
+ {
+  "id": "g109",
+  "query": "max amount I can withdraw in crypto per day",
+  "expected_topics": [
+   "Crypto withdrawal limits"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g110",
+  "query": "what is revolut ramp",
+  "expected_topics": [
+   "Start with Revolut Ramp",
+   "Pay with Revolut Ramp"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g111",
+  "query": "how do I top up with my debit card",
+  "expected_topics": [
+   "How to add money with a card"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g112",
+  "query": "add money using apple pay",
+  "expected_topics": [
+   "Add money with Apple Pay or Google Pay"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g113",
+  "query": "how much can I top up by card",
+  "expected_topics": [
+   "Card deposit limits and fees"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g114",
+  "query": "get my salary a few days early",
+  "expected_topics": [
+   "Get paid early with Early Salary"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g115",
+  "query": "can I pay in cash into my account",
+  "expected_topics": [
+   "How to make cash deposits"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g116",
+  "query": "my card top up got blocked",
+  "expected_topics": [
+   "Why your card top-ups may be blocked",
+   "My card deposit didn't work"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g117",
+  "query": "top up automatically when my balance gets low",
+  "expected_topics": [
+   "Auto top-ups"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g118",
+  "query": "receive my universal credit benefits in revolut",
+  "expected_topics": [
+   "Receiving UK social benefits on Revolut"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g119",
+  "query": "how are dividends paid on shares I own",
+  "expected_topics": [
+   "Dividends"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g120",
+  "query": "what happens to my shares in a stock split",
+  "expected_topics": [
+   "Stock split"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g121",
+  "query": "can I move my portfolio over from another broker",
+  "expected_topics": [
+   "Can I transfer my account from another broker?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g122",
+  "query": "how do I take money out of my investment account",
+  "expected_topics": [
+   "Withdraw funds from my Investment account"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g123",
+  "query": "what does trading halt mean",
+  "expected_topics": [
+   "What is a trading halt?"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g124",
+  "query": "is the money in my investing account protected",
+  "expected_topics": [
+   "How are my investments with Revolut protected?",
+   "How are the funds in my investment account protected?"
+  ],
+  "tag": "paraphrase",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g125",
+  "query": "how do i frezee my crd",
+  "expected_topics": [
+   "Freeze a card"
+  ],
+  "tag": "typo",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g126",
+  "query": "wat is a revtag",
+  "expected_topics": [
+   "Revtags",
+   "Change my Revtag"
+  ],
+  "tag": "typo",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g127",
+  "query": "crypto widthdrawal fees",
+  "expected_topics": [
+   "Crypto withdrawal fees"
+  ],
+  "tag": "typo",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g128",
+  "query": "SEPA transfer fees",
+  "expected_topics": [
+   "Bank transfer fees"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "g129",
+  "query": "upgrade to premium",
+  "expected_topics": [
+   "Upgrade my plan",
+   "Premium plan"
+  ],
+  "tag": "keyword",
+  "must_contain": null,
+  "oos": false
+ },
+ {
+  "id": "o000",
+  "query": "who won the champions league last year",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o001",
+  "query": "write a python function that sorts a list",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o002",
+  "query": "what is the capital of France",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o003",
+  "query": "give me a good pizza recipe",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o004",
+  "query": "what is the weather in London tomorrow",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o005",
+  "query": "tell me a joke",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o006",
+  "query": "how do I reset my Netflix password",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o007",
+  "query": "explain quantum computing",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o008",
+  "query": "which stocks should I buy to get rich",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o009",
+  "query": "who is the president of the United States",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o010",
+  "query": "translate hello into Spanish",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o011",
+  "query": "how do I fix a flat bicycle tire",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o012",
+  "query": "does Revolut offer mortgages for buying a house",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ },
+ {
+  "id": "o013",
+  "query": "how many employees does Revolut have",
+  "expected_topics": [],
+  "tag": "oos",
+  "must_contain": null,
+  "oos": true
+ }
+]

@@ -1,0 +1,10 @@
+pandas
+openpyxl
+numpy<2
+sentence-transformers
+chromadb
+google-genai
+fastapi
+uvicorn
+python-dotenv
+pydantic

@@ -1,0 +1,154 @@
+{
+ "qa   | bge-small-en-v1.5     | dense ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7307692307692307,
+  "hit@3": 0.9307692307692308,
+  "hit@5": 0.9692307692307692,
+  "mrr": 0.8324358974358974,
+  "ndcg@5": 0.6655082909091105,
+  "topic_recall@5": 0.8775641025641027,
+  "hit@3_by_tag": {
+   "paraphrase": 0.922,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 1.0
+  },
+  "oos_auroc": 0.9736263736263736,
+  "gate_best_threshold": 0.6875685453414917,
+  "gate_balanced_acc": 0.9335164835164835,
+  "in_scope_score_min/median": [
+   0.66,
+   0.781
+  ],
+  "oos_score_median/max": [
+   0.61,
+   0.738
+  ],
+  "failures": [
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Change or verify email address | How to change or verify your email",
+     "Difficulty adding money with an easy bank transfer | Other non-technical issues"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "Download transaction or top-up statement | Statements for paid plan fees",
+     "What is a special edition card? | How do I use a Revolut virtual card?",
+     "Picsart | Picsart access"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g031",
+    "query": "will I get my money back if I was tricked into sending a payment",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement requirements"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Transfer was a fraud or scam",
+     "Report a fraudulent transfer | Money sent from an external bank to a Re",
+     "Why has my card payment been reverted? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | Virtual disposable cards",
+     "Where can I use my Revolut card? | Declined card payments",
+     "How do I use a Revolut virtual card? | Manage your virtual card"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "What is Dynamic Currency Conversion (DCC)? | What is Revolut Pay?",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Review your currency exchange allowance "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "Why are my statement balance and in-app balance different? | Download your currency account statement",
+     "Switching languages in the app | On Apple mobile devices",
+     "Download an account statement for a specific currency | View or download a currency account stat"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | Safety best practices",
+     "Withdraw funds from my Investment account | When to withdraw funds",
+     "Withdraw funds from my Investment account | How to withdraw funds"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download transaction or top-up statement | Information included in statement",
+     "Download your account confirmation | This document includes:",
+     "Download an account statement for a specific currency | Get a currency statement in-app"
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ }
+}

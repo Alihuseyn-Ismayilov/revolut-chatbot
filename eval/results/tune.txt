@@ -1,0 +1,12 @@
+qa linear-fusion bm25_w=0.0                          H@1=0.723 H@3=0.931 H@5=0.969 MRR=0.828
+qa linear-fusion bm25_w=0.02                         H@1=0.723 H@3=0.923 H@5=0.954 MRR=0.824
+qa linear-fusion bm25_w=0.05                         H@1=0.723 H@3=0.915 H@5=0.938 MRR=0.816
+qa linear-fusion bm25_w=0.1                          H@1=0.685 H@3=0.877 H@5=0.938 MRR=0.787
+qa linear-fusion bm25_w=0.2                          H@1=0.669 H@3=0.815 H@5=0.915 MRR=0.762
+qa dense + rerank ms-marco-MiniLM-L-6-v2             H@1=0.692 H@3=0.823 H@5=0.892 MRR=0.764
+topic linear-fusion bm25_w=0.0                       H@1=0.762 H@3=0.915 H@5=0.946 MRR=0.835
+topic linear-fusion bm25_w=0.02                      H@1=0.762 H@3=0.915 H@5=0.946 MRR=0.836
+topic linear-fusion bm25_w=0.05                      H@1=0.754 H@3=0.923 H@5=0.954 MRR=0.835
+topic linear-fusion bm25_w=0.1                       H@1=0.738 H@3=0.892 H@5=0.954 MRR=0.820
+topic linear-fusion bm25_w=0.2                       H@1=0.692 H@3=0.846 H@5=0.923 MRR=0.779
+topic dense + rerank ms-marco-MiniLM-L-6-v2          H@1=0.715 H@3=0.862 H@5=0.923 MRR=0.793

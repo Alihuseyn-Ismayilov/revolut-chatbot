@@ -1,0 +1,16 @@
+.env
+data/index/
+data/processed/
+eval_out.txt
+eval_err.txt
+web/node_modules/
+web/dist/
+__pycache__/
+tools/
+data/cache/
+data/scraped_revolut_personal_data.xlsx
+*.tmp
+.vscode/
+.idea/
+.DS_Store
+eval/results/tune_err.txt

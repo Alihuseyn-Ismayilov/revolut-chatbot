@@ -1,0 +1,6366 @@
+{
+ "qa   | bge-small-en-v1.5     | bm25  ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.46153846153846156,
+  "hit@3": 0.6,
+  "hit@5": 0.6615384615384615,
+  "mrr": 0.5351282051282051,
+  "ndcg@5": 0.4118019295164568,
+  "topic_recall@5": 0.5782051282051281,
+  "hit@3_by_tag": {
+   "paraphrase": 0.583,
+   "keyword": 0.889,
+   "fact": 0.667,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9763736263736263,
+  "gate_best_threshold": 0.6878791451454163,
+  "gate_balanced_acc": 0.9335164835164835,
+  "in_scope_score_min/median": [
+   0.613,
+   0.78
+  ],
+  "oos_score_median/max": [
+   0.563,
+   0.738
+  ],
+  "failures": [
+   {
+    "id": "g003",
+    "query": "how can I verify who I am so I can use the app",
+    "expected": [
+     "Verify my identity",
+     "I'm unable to verify my identity"
+    ],
+    "got": [
+     "Manage my deposit cards | Verifying a deposit card",
+     "Paying a bill with new bank details? | Safety best practices",
+     "Change or verify email address | If you're having difficulty verifying yo"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g004",
+    "query": "my ID document keeps getting rejected",
+    "expected": [
+     "I'm unable to verify my identity"
+    ],
+    "got": [
+     "Sign in with face ID or fingerprint | How do I upload a document?",
+     "Accepted proof of address documents | Other accepted documents",
+     "What is Revolut ID? | How do I upload a document?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g006",
+    "query": "I got married and need to update my surname",
+    "expected": [
+     "Change my name"
+    ],
+    "got": [
+     "Add a new wallet to withdraw crypto | Wallet ownership",
+     "The name on my card is incorrect | How do I use a Revolut virtual card?",
+     "Update my tax information | How to update my tax residences"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g007",
+    "query": "I moved house, update my address",
+    "expected": [
+     "Change my address"
+    ],
+    "got": [
+     "Accepted proof of address documents | Supported residential documents",
+     "How do I provide proof of address? | Your details",
+     "Will my account details change after my account is moved? | Your details will remain the same"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Manage scheduled transfers | Cancel a scheduled transfer",
+     "Create and manage custom categories for transactions | Deleting a custom category",
+     "Add, edit, or delete a beneficiary | How to edit or delete a beneficiary"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Urgent text from a kid or friend? | Common red flags",
+     "Met someone new online? | Safety best practices",
+     "Feeling pressured or threatened? | Safety best practices"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Linking an existing card | Potential difficulties when linking a ca",
+     "I want to cancel my transfer to a card | Transfers made by mistake",
+     "Can I reopen my closed account? | Reusing your account details"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Joint account transfers | Transfers to other Revolut customers",
+     "Sending and requesting money with a payment link | Limits for sending money with a payment "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "Promotional and free trials | How to activate promotions and free tria",
+     "Promotional and free trials | How to change or cancel the plan in-app",
+     "ChatGPT | ChatGPT Go access"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g023",
+    "query": "do paid plans come with a VPN",
+    "expected": [
+     "NordVPN"
+    ],
+    "got": [
+     "What happens once the gifted paid plan duration ends? | What will happen to the insurance benefi",
+     "What are partner benefits? | About partner benefits",
+     "Receiving paid plan gifts | What if I'm on an annual plan and get gi"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "What are partner benefits? | About partner benefits",
+     "Ultra plan | Plan benefits",
+     "What are the fees for ordering a card? | How do I use a Revolut virtual card?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g029",
+    "query": "I think I've been scammed, what do I do now",
+    "expected": [
+     "What should I do if I've been a victim of fraud?",
+     "How to report a suspicious call, email, link, or text"
+    ],
+    "got": [
+     "Pending crypto withdrawals | Crypto withdrawal internal assessment",
+     "Report a fraudulent transfer | Schedule a transfer",
+     "How do I close my account? | How do I upload a document?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "Authorised Push Payment fraud reimbursement | What is an Authorised Push Payment scam?",
+     "Authorised Push Payment fraud reimbursement requirements | Hidden accounts and transactions",
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g034",
+    "query": "my account was closed without warning",
+    "expected": [
+     "My account was restricted or closed",
+     "Understanding the account review process"
+    ],
+    "got": [
+     "Dispute process and timelines | Second assessment",
+     "How does Bulgaria adopting the Euro affect me? | BGN Pockets will be closed on 17 Decembe",
+     "How does Revolut protect me against fraud? | In-app fraud warnings"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g036",
+    "query": "a stranger online asked me to send money for an investment with great returns",
+    "expected": [
+     "Looking for a high return?",
+     "Met someone new online?"
+    ],
+    "got": [
+     "Urgent text from a kid or friend? | Hidden accounts and transactions",
+     "Sending and requesting money with a payment link | How to create a payment link",
+     "How are my investments with Revolut protected? | How are my investments with Revolut prot"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | What should I do?",
+     "Met someone new online? | Safety best practices",
+     "Buying something online? | Summary"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Lost or stolen device | If you still have access to your account",
+     "What are Revolut's safety features? | Is my Revolut account safe against fraud",
+     "Locked bootloader requirement for Android devices | What is a bootloader?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "What is included in my IHG subscription? | Annual Elite Night Credits",
+     "What can I earn with my IHG subscription? | Welcome offer points",
+     "How to link a card to a Pocket and manage it | From your card's settings"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g045",
+    "query": "apple pay won't accept my revolut card",
+    "expected": [
+     "I can't add my card to Apple Pay"
+    ],
+    "got": [
+     "Add money with Apple Pay or Google Pay | Difficulty adding money with Apple Pay o",
+     "Decline reasons on Apple Pay and Google Pay | Apple or Google Pay previously worked, b",
+     "Revolut - Kids & Teens card management | Apple Pay or Google Pay"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "Revolut Chrome Extension | What is Revolut Pay?",
+     "Strange small charges on your card? | Safety best practices",
+     "How does Revolut protect me against fraud? | Virtual disposable cards"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "How can my kid sign into the Revolut - Kids & Teens app? | The QR code has expired",
+     "Revolut - Kids & Teens subscription bundles | What happens when the benefits expire?",
+     "How can I apply for the IHG Revolut co-branded card? | Do I need an IHG One Rewards account?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "I can't add my card to Apple Pay | How do I use a Revolut virtual card?",
+     "Request a Revolut - Kids & Teens virtual card | Limitations",
+     "Tinder | Day 100 milestone reward"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g050",
+    "query": "send my card to my work address instead",
+    "expected": [
+     "Can I order my card to a different address?"
+    ],
+    "got": [
+     "Addresses supported for withdrawing and reverting crypto deposits | Download a cryptocurrency statement",
+     "Which countries can I send a card transfer to? | Supported card types",
+     "Send (withdraw) crypto to an external address | Send crypto to an external address"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Card payment fees and limits | Fees",
+     "Revolut - Kids & Teens cards | Spending abroad"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g056",
+    "query": "there is a transaction on my statement I don't recognise, how do I dispute it",
+    "expected": [
+     "Dispute a card payment",
+     "Report a card payment as a scam or fraud"
+    ],
+    "got": [
+     "Report a fraudulent ATM withdrawal | Hidden accounts and transactions",
+     "Dispute process and timelines | What is Revolut Pay?",
+     "Dispute process and timelines | Initial assessment"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g058",
+    "query": "tap to pay isn't working in shops",
+    "expected": [
+     "Why aren't my contactless payments working?"
+    ],
+    "got": [
+     "My physical card isn't working | My card isn't working with contactless",
+     "Add money with Apple Pay or Google Pay | Difficulty adding money with Apple Pay o",
+     "My physical card isn't working | My card isn't working for chip and PIN p"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Always pay in the local currency"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g061",
+    "query": "the shop hasn't refunded me",
+    "expected": [
+     "Problems with a refund"
+    ],
+    "got": [
+     "More help with a scheduled transfer | Transfer hasn't arrived",
+     "Locate a bank transfer sent to my Revolut account | Timeframe hasn't passed",
+     "My card payment is pending | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "How does Bulgaria adopting the Euro affect me? | BGN Pockets will be closed on 17 Decembe",
+     "How does Bulgaria adopting the Euro affect me? | What will happen to my account when it's",
+     "How does Bulgaria adopting the Euro affect me? | From 27 November 2025, sending BGN won't"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "How do I close my account? | How do I upload a document?",
+     "I want to close my Joint account | What will happen to my account when it's",
+     "Revolut - Kids & Teens Payment Links | Activate Revolut Payment Links for Kids "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g072",
+    "query": "how do I download a statement for my euro account",
+    "expected": [
+     "Download an account statement for a specific currency"
+    ],
+    "got": [
+     "Documents and statements for my Savings accounts | How to download a statement for an activ",
+     "Documents and statements for my Savings accounts | How to download a statement for a closed",
+     "Download transaction or top-up statement | How to download the transaction statemen"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g073",
+    "query": "what is a pocket and how do I use it",
+    "expected": [
+     "Getting started with Pockets"
+    ],
+    "got": [
+     "What are Pro Pockets? | What will happen to my account when it's",
+     "Setting up a virtual crypto card | Set up a virtual crypto card",
+     "Spare change round ups | Different currencies"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Revolut Kids & Teens Save | Spare change round ups",
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Adding money to Pockets | Round up your spare change"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Where you can sign up for Revolut | How do I upload a document?",
+     "Getting started with Revolut | Do I have to pay to use Revolut?",
+     "Switch your account to Revolut | How the switching process works"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g079",
+    "query": "is revolut a bank in the UK now",
+    "expected": [
+     "Why is Revolut becoming a bank in the UK?"
+    ],
+    "got": [
+     "Now that Revolut is a bank, how is my money protected? | What about my other products?",
+     "Now that Revolut is a bank, how is my money protected? | How was my money protected before?",
+     "Will the transition affect my Pro products and services? | What will happen to my account when it's"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g082",
+    "query": "link my account from another bank to see everything in one place",
+    "expected": [
+     "How do I link an external account to Revolut?",
+     "Manage my external linked accounts in Revolut"
+    ],
+    "got": [
+     "What is Revolut ID? | How do I upload a document?",
+     "How can I see my total wealth analytics? | What is a custom asset?",
+     "How can I see my total wealth analytics? | What will happen to my account when it's"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g084",
+    "query": "see a breakdown of where my money goes each month",
+    "expected": [
+     "How can I see my spending and income analytics?",
+     "What is the analytics dashboard?"
+    ],
+    "got": [
+     "WeWork | Your coworking pass details",
+     "When does my ATM withdrawal limit reset? | What is Revolut Pay?",
+     "How can I see my total wealth analytics? | What will happen to my account when it's"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Glossary of onboarding terms | Income",
+     "Add money to your Savings account | Make a one-time deposit",
+     "How does Revolut keep my money safe? | How does Revolut safeguard money for UK "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Difficulty adding money with an easy bank transfer | Availability or incomplete authorisation",
+     "What is Open Banking and how does it work? | What is Open Banking?",
+     "Why was my transfer sent via an intermediary bank? | What is an intermediary bank?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Someone wants to give you a lot of money? | Hidden accounts and transactions",
+     "Someone wants to give you a lot of money? | Summary",
+     "Someone wants to give you a lot of money? | Common red flags"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g099",
+    "query": "is there a limit when sending money to other revolut users",
+    "expected": [
+     "Limits for transfers to other Revolut customers"
+    ],
+    "got": [
+     "Settling up in Group Bills | Settle with Revolut users",
+     "Send or request money from other Revolut customers | Limits and fees",
+     "Sending and requesting money with a payment link | Limits for sending money with a payment "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g100",
+    "query": "send money to a visa card",
+    "expected": [
+     "Transferring funds to an external card",
+     "Which countries can I send a card transfer to?"
+    ],
+    "got": [
+     "Disruptions to adding money with Visa cards | What changes are being made by Visa?",
+     "Disruptions to adding money with Visa cards | Can I still use a Visa card to add money",
+     "Disruptions to adding money with Visa cards | More information"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Security prices | How are my investments with Revolut prot",
+     "Pay with Revolut Ramp | View Ramp transactions",
+     "Buy and sell crypto | Buy or sell crypto (crypto exchanges):"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Will my hardware be affected by the account transition? | What will happen to my account when it's",
+     "Do I have an individual cryptocurrency wallet? | Download a cryptocurrency statement",
+     "My phone suddenly lost signal | Safety best practices"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g109",
+    "query": "max amount I can withdraw in crypto per day",
+    "expected": [
+     "Crypto withdrawal limits"
+    ],
+    "got": [
+     "Add a new wallet to withdraw crypto | Multiple tokens per wallet depending on ",
+     "Send (withdraw) crypto to an external address | Send crypto to an external address",
+     "Fees for trading crypto | Fee pricing structure"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Setting up a Direct Debit | How to set up a Direct Debit",
+     "Setting up a Direct Debit | Fees and limits",
+     "How to set up Direct Debits in Pro | What will happen to my account when it's"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g113",
+    "query": "how much can I top up by card",
+    "expected": [
+     "Card deposit limits and fees"
+    ],
+    "got": [
+     "Auto top-ups | Requesting money with a payment link",
+     "Why was I charged more than I was shown? | Buying crypto",
+     "Auto top-ups | Help with auto top-ups"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g117",
+    "query": "top up automatically when my balance gets low",
+    "expected": [
+     "Auto top-ups"
+    ],
+    "got": [
+     "How do I close my account? | What if my balance is too low for an out",
+     "Why was my card payment declined if I have enough funds? | Low balance in a specific currency accou",
+     "Why was my card payment declined if I have enough funds? | Check if the card is linked to a Pocket"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "How are my investments with Revolut protected? | How are my investments with Revolut prot",
+     "How are my investments with Revolut protected? | How is my money protected by the FSCS?",
+     "Getting started with AIR | What AIR can do"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Crypto payment fees, rates, and limits | Crypto card payments fees",
+     "Fees for trading crypto | Fee pricing structure",
+     "Send (withdraw) crypto to an external address | Limits and fees of crypto withdrawals"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g129",
+    "query": "upgrade to premium",
+    "expected": [
+     "Upgrade my plan",
+     "Premium plan"
+    ],
+    "got": [
+     "Order a physical card | Delivery fees",
+     "Standard plan | Day 100 milestone reward",
+     "Order a Joint account card | Delivery"
+    ],
+    "first_rel_rank": 4
+   }
+  ]
+ },
+ "qa   | all-MiniLM-L6-v2      | dense ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7384615384615385,
+  "hit@3": 0.8923076923076924,
+  "hit@5": 0.9384615384615385,
+  "mrr": 0.8155128205128205,
+  "ndcg@5": 0.6574314877190689,
+  "topic_recall@5": 0.841025641025641,
+  "hit@3_by_tag": {
+   "paraphrase": 0.904,
+   "keyword": 0.889,
+   "fact": 0.667,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9527472527472527,
+  "gate_best_threshold": 0.5399083495140076,
+  "gate_balanced_acc": 0.8912087912087912,
+  "in_scope_score_min/median": [
+   0.297,
+   0.635
+  ],
+  "oos_score_median/max": [
+   0.249,
+   0.618
+  ],
+  "failures": [
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Joint account transfers | Transfers to other Revolut customers",
+     "Change or verify email address | How to change or verify your email"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly",
+     "Authorised Push Payment fraud reimbursement requirements | You must authorise the claim to be raise",
+     "Authorised Push Payment fraud reimbursement requirements | You must share all relevant information"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Tips for spending in a foreign currency | Always pay in the local currency"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g063",
+    "query": "why was a hold placed on my card at the petrol station",
+    "expected": [
+     "Card verification and pre-authorisation"
+    ],
+    "got": [
+     "Why your card top-ups may be blocked | Reasons for the temporary block",
+     "I found my lost card | Reactivate your card",
+     "My card has been swallowed by an ATM | Help with a pending transaction"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency account details are available for me? | View your currency account details",
+     "Download an account statement for a specific currency | Get a currency statement in-app",
+     "Open and manage additional currency accounts | Open an additional currency account"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Revolut Kids & Teens Save | Spare change round ups",
+     "Adding money to Pockets | Round up your spare change"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Withdraw funds from my Investment account | How to withdraw funds",
+     "Savings Challenge | How do I manage or exit the challenge?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g088",
+    "query": "how long does it take for a transfer to another bank to arrive",
+    "expected": [
+     "Timeframes for transfers"
+    ],
+    "got": [
+     "Add money with an easy bank transfer | Timeframes",
+     "Transferring funds to an external card | Timeframes",
+     "Why is my transfer to a bank account still pending? | When will the transfer go through?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Why did my payment amount change? | What should I do next?",
+     "My card payment was declined by the security system | If your card is frozen",
+     "Report a fraudulent ATM withdrawal | Freeze or terminate your card"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g101",
+    "query": "how do I buy bitcoin",
+    "expected": [
+     "Buy and sell crypto"
+    ],
+    "got": [
+     "Setting up a virtual crypto card | Download a cryptocurrency statement",
+     "Crypto payments and how they work | Download a cryptocurrency statement",
+     "Buying something online? | Safety best practices"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Move money automatically | What will happen to my account when it's",
+     "How do I add funds to my Pro account? | How do I move money between accounts?",
+     "How do I move money out of my Revolut Pro account? | To move money to your personal Revolut a"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g110",
+    "query": "what is revolut ramp",
+    "expected": [
+     "Start with Revolut Ramp",
+     "Pay with Revolut Ramp"
+    ],
+    "got": [
+     "Revolut Ramp supported currencies and limits | Supported fiat currencies",
+     "What is Revolut Pro and is it free? | What will happen to my account when it's",
+     "Revolut Ramp supported currencies and limits | Ramp order limits for selling"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Auto top-ups | How to manage auto top-ups",
+     "Auto top-ups | Help with auto top-ups",
+     "Auto top-ups | Requesting money with a payment link"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Download an account statement for a specific currency | View or download a currency account stat",
+     "Spare change round ups | Enable or disable spare change in RevPoi",
+     "Add money to your Savings account | Round up everyday card purchases"
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "qa   | all-MiniLM-L6-v2      | hybrid": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.6461538461538462,
+  "hit@3": 0.7461538461538462,
+  "hit@5": 0.8307692307692308,
+  "mrr": 0.7101282051282051,
+  "ndcg@5": 0.553204672152946,
+  "topic_recall@5": 0.7423076923076923,
+  "hit@3_by_tag": {
+   "paraphrase": 0.739,
+   "keyword": 1.0,
+   "fact": 0.667,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9527472527472527,
+  "gate_best_threshold": 0.5399083495140076,
+  "gate_balanced_acc": 0.8912087912087912,
+  "in_scope_score_min/median": [
+   0.297,
+   0.635
+  ],
+  "oos_score_median/max": [
+   0.249,
+   0.618
+  ],
+  "failures": [
+   {
+    "id": "g006",
+    "query": "I got married and need to update my surname",
+    "expected": [
+     "Change my name"
+    ],
+    "got": [
+     "The name on my card is incorrect | How do I use a Revolut virtual card?",
+     "Update my tax information | How to update my tax residences",
+     "How do I provide proof of address? | Your details"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Create and manage custom categories for transactions | Deleting a custom category",
+     "Add, edit, or delete a beneficiary | How to edit or delete a beneficiary",
+     "Add money to your Savings account | Set up recurring deposits"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Can I reopen my closed account? | Reusing your account details",
+     "Can I reopen my closed account? | Account reactivation",
+     "I can't send a transfer or create a recipient | I can't create a recipient"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Joint account transfers | Transfers to other Revolut customers",
+     "Send or request money from other Revolut customers | How to send or request money"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "Promotional and free trials | How to change or cancel the plan in-app",
+     "Promotional and free trials | How to activate promotions and free tria",
+     "Cancelling your scheduled plan downgrade | How can I cancel my scheduled plan downg"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "Freeletics | Day 100 milestone reward",
+     "How do I access a partner benefit? | Accessing partner benefits",
+     "Promotional and free trials | How to change or cancel the plan in-app"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g029",
+    "query": "I think I've been scammed, what do I do now",
+    "expected": [
+     "What should I do if I've been a victim of fraud?",
+     "How to report a suspicious call, email, link, or text"
+    ],
+    "got": [
+     "Pending crypto withdrawals | Crypto withdrawal internal assessment",
+     "Have you been offered money to move funds? | Hidden accounts and transactions",
+     "Report a fraudulent transfer | Schedule a transfer"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g030",
+    "query": "someone phoned me claiming to be from the bank asking me to move my money",
+    "expected": [
+     "An urgent call out of the blue?",
+     "How can I keep my account safe from fraud?"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | Hidden accounts and transactions",
+     "Have you been offered money to move funds? | Summary",
+     "Authorised Push Payment fraud reimbursement | What is an Authorised Push Payment scam?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly",
+     "Authorised Push Payment fraud reimbursement requirements | Hidden accounts and transactions",
+     "Authorised Push Payment fraud reimbursement requirements | You must share all relevant information"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | What should I do?",
+     "Maximum active cards | Limit on getting new cards",
+     "My physical card isn't working | My card is damaged"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Lost or stolen device | If you still have access to your account",
+     "Lost or stolen device | If you don't have access to your account",
+     "My card payment is pending | Can I cancel a pending card payment?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "What can I earn with my IHG subscription? | IHG One Rewards points from spend",
+     "Card payment fees and limits | Weekly spending limits",
+     "My virtual card is not working | What you can't do with a virtual card"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "Strange small charges on your card? | Safety best practices",
+     "How do I use a Revolut virtual card? | Manage your virtual card",
+     "Where can I use my Revolut card? | Declined card payments"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "Maximum active cards | Limit on getting new cards",
+     "Card customisation | Card received without customisation",
+     "My card was stolen. What should I do? | How do I use a Revolut virtual card?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "Request a Revolut - Kids & Teens virtual card | Limitations",
+     "Revolut - Kids & Teens cards | Limitations",
+     "My single-use virtual card isn't working | How do I use a Revolut virtual card?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Card payment fees and limits | Fees"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g058",
+    "query": "tap to pay isn't working in shops",
+    "expected": [
+     "Why aren't my contactless payments working?"
+    ],
+    "got": [
+     "My physical card isn't working | My card isn't working with contactless",
+     "Add money with Apple Pay or Google Pay | Difficulty adding money with Apple Pay o",
+     "My physical card isn't working | My card isn't working for chip and PIN p"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Tips for spending in a foreign currency | Always pay in the local currency"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency will I be charged in? | How Revolut determines the currency you'",
+     "How to withdraw a foreign currency | Tips to avoid fees",
+     "Cash withdrawal limits and fees | Exchange fees"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "Why are my statement balance and in-app balance different? | Download your currency account statement",
+     "Why was my card payment declined if I have enough funds? | Check if the card is linked to a Pocket",
+     "Pending crypto deposits | Deposit is below minimum threshold"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g072",
+    "query": "how do I download a statement for my euro account",
+    "expected": [
+     "Download an account statement for a specific currency"
+    ],
+    "got": [
+     "Documents and statements for my Savings accounts | How to download a statement for an activ",
+     "Documents and statements for my Savings accounts | How to download a statement for a closed",
+     "Download transaction or top-up statement | Information included in statement"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Revolut Kids & Teens Save | Spare change round ups",
+     "Adding money to Pockets | Round up your spare change"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Getting started with Revolut | Do I have to pay to use Revolut?",
+     "Where you can sign up for Revolut | How do I upload a document?",
+     "Getting started with Revolut | Holding a single personal account."
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Add money to your Savings account | Make a one-time deposit",
+     "Add money to your Savings account | What will happen to my account when it's",
+     "Add money to your Savings account | Round up everyday card purchases"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Why did my payment amount change? | What should I do next?",
+     "Difficulty adding money with an easy bank transfer | Availability or incomplete authorisation",
+     "My card payment was declined by the security system | If your card is frozen"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download your account confirmation | This document includes:",
+     "Download transaction or top-up statement | Information included in statement",
+     "Download an account statement for a specific currency | Get a currency statement in-app"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Why was I charged more than I was shown? | Selling crypto estimated costs",
+     "Why was I charged more than I was shown? | Buying crypto",
+     "Crypto payments and how they work | Download a cryptocurrency statement"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Will my hardware be affected by the account transition? | What will happen to my account when it's",
+     "How do I add funds to my Pro account? | How do I move money between accounts?",
+     "How do I move money out of my Revolut Pro account? | To move money to your personal Revolut a"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Auto top-ups | Help with auto top-ups",
+     "Auto top-ups | How to manage auto top-ups",
+     "Setting up a Direct Debit | How to set up a Direct Debit"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g113",
+    "query": "how much can I top up by card",
+    "expected": [
+     "Card deposit limits and fees"
+    ],
+    "got": [
+     "Auto top-ups | Help with auto top-ups",
+     "Auto top-ups | How to manage auto top-ups",
+     "Auto top-ups | Requesting money with a payment link"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "How do I move money out of my Revolut Pro account? | To move money to your personal Revolut a",
+     "How do I move money out of my Revolut Pro account? | To send money to an external account",
+     "Fund my investment account | How to add funds"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Download an account statement for a specific currency | View or download a currency account stat",
+     "Spare change round ups | Enable or disable spare change in RevPoi",
+     "Add money to your Savings account | Round up everyday card purchases"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Crypto payment fees, rates, and limits | Crypto card payments fees",
+     "Fees for trading crypto | Fair usage fees",
+     "Fees for trading crypto | Fee pricing structure"
+    ],
+    "first_rel_rank": 4
+   }
+  ]
+ },
+ "qa   | bge-small-en-v1.5     | dense ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7230769230769231,
+  "hit@3": 0.9307692307692308,
+  "hit@5": 0.9692307692307692,
+  "mrr": 0.8276923076923076,
+  "ndcg@5": 0.6557623726390377,
+  "topic_recall@5": 0.8775641025641027,
+  "hit@3_by_tag": {
+   "paraphrase": 0.93,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9763736263736263,
+  "gate_best_threshold": 0.6878791451454163,
+  "gate_balanced_acc": 0.9335164835164835,
+  "in_scope_score_min/median": [
+   0.613,
+   0.78
+  ],
+  "oos_score_median/max": [
+   0.563,
+   0.738
+  ],
+  "failures": [
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Change or verify email address | How to change or verify your email",
+     "Difficulty adding money with an easy bank transfer | Other non-technical issues"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g031",
+    "query": "will I get my money back if I was tricked into sending a payment",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement requirements"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Transfer was a fraud or scam",
+     "Report a fraudulent transfer | Money sent from an external bank to a Re",
+     "Why has my card payment been reverted? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | Virtual disposable cards",
+     "Where can I use my Revolut card? | Declined card payments",
+     "How do I use a Revolut virtual card? | Manage your virtual card"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "What is Dynamic Currency Conversion (DCC)? | What is Revolut Pay?",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Review your currency exchange allowance "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "Why are my statement balance and in-app balance different? | Download your currency account statement",
+     "What currency will I be charged in? | How to control the currency used for a t",
+     "Download an account statement for a specific currency | View or download a currency account stat"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Pro account under review or payments not working | What will happen to my account when it's",
+     "Difficulty adding money with an easy bank transfer | External bank errors or rejections",
+     "Delayed (offline) card payments | If a delayed transaction causes your bal"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download transaction or top-up statement | Information included in statement",
+     "Download your account confirmation | This document includes:",
+     "Download an account statement for a specific currency | Get a currency statement in-app"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Update my tax information | Why does Revolut need my tax residency a",
+     "Start with Revolut Ramp | To close your Ramp account, please conta",
+     "Feeling pressured or threatened? | Safety best practices"
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "qa   | bge-small-en-v1.5     | hybrid": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.6,
+  "hit@3": 0.7538461538461538,
+  "hit@5": 0.8384615384615385,
+  "mrr": 0.688974358974359,
+  "ndcg@5": 0.5431911330688654,
+  "topic_recall@5": 0.7564102564102565,
+  "hit@3_by_tag": {
+   "paraphrase": 0.748,
+   "keyword": 1.0,
+   "fact": 0.667,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9763736263736263,
+  "gate_best_threshold": 0.6878791451454163,
+  "gate_balanced_acc": 0.9335164835164835,
+  "in_scope_score_min/median": [
+   0.613,
+   0.78
+  ],
+  "oos_score_median/max": [
+   0.563,
+   0.738
+  ],
+  "failures": [
+   {
+    "id": "g006",
+    "query": "I got married and need to update my surname",
+    "expected": [
+     "Change my name"
+    ],
+    "got": [
+     "Update my tax information | How to update my tax residences",
+     "How do I provide proof of address? | Your details",
+     "The name on my card is incorrect | How do I use a Revolut virtual card?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g007",
+    "query": "I moved house, update my address",
+    "expected": [
+     "Change my address"
+    ],
+    "got": [
+     "Will my account details change after my account is moved? | Your details will remain the same",
+     "How do I provide proof of address? | Your details",
+     "Accepted proof of address documents | Supported residential documents"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Create and manage custom categories for transactions | Deleting a custom category",
+     "Manage scheduled transfers | Cancel a scheduled transfer",
+     "Adding money to Pockets | Set up recurring transfers"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Can I reopen my closed account? | Reusing your account details",
+     "Can I reopen my closed account? | Account reactivation",
+     "Linking an existing card | Potential difficulties when linking a ca"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Send or request money from other Revolut customers | How to send or request money",
+     "Sending and requesting money with a payment link | How to create a payment link"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "Promotional and free trials | How to change or cancel the plan in-app",
+     "Cancelling your scheduled plan downgrade | How can I cancel my scheduled plan downg",
+     "Promotional and free trials | Fees for downgrading"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "Freeletics | Day 100 milestone reward",
+     "Ultra plan | Plan benefits",
+     "What are partner benefits? | Check your eligibility"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g030",
+    "query": "someone phoned me claiming to be from the bank asking me to move my money",
+    "expected": [
+     "An urgent call out of the blue?",
+     "How can I keep my account safe from fraud?"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | Hidden accounts and transactions",
+     "Someone wants to give you a lot of money? | Summary",
+     "Have you been offered money to move funds? | Summary"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g031",
+    "query": "will I get my money back if I was tricked into sending a payment",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement requirements"
+    ],
+    "got": [
+     "What should I do if I've been a victim of fraud? | Hidden accounts and transactions",
+     "More help with sending money via a payment link | Transfer was a fraud or scam",
+     "Add money with Apple Pay or Google Pay | Reverting an Apple Pay or Google Pay dep"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly",
+     "Authorised Push Payment fraud reimbursement | Rights under the new APP scam reimbursem",
+     "Authorised Push Payment fraud reimbursement exclusions | Hidden accounts and transactions"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | What should I do?",
+     "My beneficiary has not received my card transfer | Schedule a transfer",
+     "My physical card isn't working | My card is damaged"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Lost or stolen device | If you still have access to your account",
+     "Revolut - Kids & Teens cards | Activate the Kids & Teens card",
+     "My account was restricted or closed | Reinstatement steps for restricted accou"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "Card payment fees and limits | Weekly spending limits",
+     "What is included in my IHG subscription? | Annual Elite Night Credits",
+     "What is the IHG x Revolut Co-Branded Card? | Subscription tiers and benefits"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | Virtual disposable cards",
+     "Strange small charges on your card? | Safety best practices",
+     "Where can I use my Revolut card? | Declined card payments"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "My card was stolen. What should I do? | How do I use a Revolut virtual card?",
+     "Card customisation | Card received without customisation",
+     "Maximum active cards | Limit on getting new cards"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "Request a Revolut - Kids & Teens virtual card | Limitations",
+     "Sending paid plan gifts | Which plans can I choose?",
+     "Revolut - Kids & Teens cards | Limitations"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "What is Dynamic Currency Conversion (DCC)? | What is Revolut Pay?",
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g058",
+    "query": "tap to pay isn't working in shops",
+    "expected": [
+     "Why aren't my contactless payments working?"
+    ],
+    "got": [
+     "My physical card isn't working | My card isn't working with contactless",
+     "My physical card isn't working | My card isn't working for chip and PIN p",
+     "Add money with Apple Pay or Google Pay | Difficulty adding money with Apple Pay o"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "How does Bulgaria adopting the Euro affect me? | BGN Pockets will be closed on 17 Decembe",
+     "How does Bulgaria adopting the Euro affect me? | What will happen to my account when it's",
+     "How does converting cryptocurrency to fiat currency work? | Download a cryptocurrency statement"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "How do I close my account? | How do I upload a document?",
+     "Why was my card payment declined if I have enough funds? | Check if the card is linked to a Pocket",
+     "Pending crypto deposits | Deposit is below minimum threshold"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Adding money to Pockets | Round up your spare change",
+     "Revolut Kids & Teens Save | Spare change round ups"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Where you can sign up for Revolut | How do I upload a document?",
+     "Revolut - Kids & Teens Referrals | What are Kids & Teens Referrals?",
+     "Getting started with Revolut | Do I have to pay to use Revolut?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Add money to your Savings account | Make a one-time deposit",
+     "Kids & Teens Instant Access Savings | How to add or withdraw money",
+     "Add money to your Savings account | Round up everyday card purchases"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Difficulty adding money with an easy bank transfer | External bank errors or rejections",
+     "Difficulty adding money with an easy bank transfer | Availability or incomplete authorisation",
+     "Difficulty adding money with an easy bank transfer | Requesting money with a payment link"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download transaction or top-up statement | Information included in statement",
+     "Download your account confirmation | This document includes:",
+     "Someone wants to give you a lot of money? | Hidden accounts and transactions"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Why was I charged more than I was shown? | Selling crypto estimated costs",
+     "Buy and sell crypto | Buy or sell crypto (crypto exchanges):",
+     "Crypto withdrawal fees | Network fee"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Do I have an individual cryptocurrency wallet? | Download a cryptocurrency statement",
+     "How do I move money out of my Revolut Pro account? | To move money to your personal Revolut a",
+     "Have you been offered money to move funds? | Hidden accounts and transactions"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Setting up a Direct Debit | How to set up a Direct Debit",
+     "Auto top-ups | Help with auto top-ups",
+     "Auto top-ups | How to manage auto top-ups"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "How do I move money out of my Revolut Pro account? | To move money to your personal Revolut a",
+     "How do I move money out of my Revolut Pro account? | To send money to an external account",
+     "How does sorting to investments work? | Funds transfer"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Update my tax information | Why does Revolut need my tax residency a",
+     "Start with Revolut Ramp | To close your Ramp account, please conta",
+     "Feeling pressured or threatened? | Safety best practices"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Fees for trading crypto | Fee pricing structure",
+     "Crypto payment fees, rates, and limits | Crypto card payments fees",
+     "Fees for trading crypto | Fair usage fees"
+    ],
+    "first_rel_rank": 5
+   }
+  ]
+ },
+ "qa   | bge-base-en-v1.5      | dense ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7692307692307693,
+  "hit@3": 0.9,
+  "hit@5": 0.9615384615384616,
+  "mrr": 0.8389743589743589,
+  "ndcg@5": 0.6940723594615301,
+  "topic_recall@5": 0.8814102564102565,
+  "hit@3_by_tag": {
+   "paraphrase": 0.913,
+   "keyword": 1.0,
+   "fact": 0.667,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9576923076923077,
+  "gate_best_threshold": 0.6583296060562134,
+  "gate_balanced_acc": 0.9065934065934066,
+  "in_scope_score_min/median": [
+   0.56,
+   0.734
+  ],
+  "oos_score_median/max": [
+   0.521,
+   0.713
+  ],
+  "failures": [
+   {
+    "id": "g030",
+    "query": "someone phoned me claiming to be from the bank asking me to move my money",
+    "expected": [
+     "An urgent call out of the blue?",
+     "How can I keep my account safe from fraud?"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | Common red flags",
+     "Have you been offered money to move funds? | Summary",
+     "Someone wants to give you a lot of money? | Summary"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g031",
+    "query": "will I get my money back if I was tricked into sending a payment",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement requirements"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Transfer was a fraud or scam",
+     "Report a fraudulent transfer | Money sent from an external bank to a Re",
+     "Why has my card payment been reverted? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly",
+     "APP fraud reimbursement eligibility | Who is eligible?",
+     "Authorised Push Payment fraud reimbursement | What is an Authorised Push Payment scam?"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | Virtual disposable cards",
+     "How do I use a Revolut virtual card? | Manage your virtual card",
+     "Where can I use my Revolut card? | Declined card payments"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Tips for spending in a foreign currency | Review your currency exchange allowance ",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency will I be charged in? | How to control the currency used for a t",
+     "What currency will I be charged in? | How Revolut determines the currency you'",
+     "Why are my statement balance and in-app balance different? | Download your currency account statement"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Revolut Kids & Teens Save | Spare change round ups",
+     "Adding money to Pockets | Round up your spare change"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g088",
+    "query": "how long does it take for a transfer to another bank to arrive",
+    "expected": [
+     "Timeframes for transfers"
+    ],
+    "got": [
+     "Transferring funds to an external card | Timeframes",
+     "My beneficiary has not received my card transfer | Schedule a transfer",
+     "Add money with an easy bank transfer | Timeframes"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download transaction or top-up statement | Information included in statement",
+     "Download your account confirmation | This document includes:",
+     "Download an account statement for a specific currency | Get a currency statement in-app"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g094",
+    "query": "schedule a payment to go out next week",
+    "expected": [
+     "Schedule a transfer"
+    ],
+    "got": [
+     "Setting up scheduled payments to another Revolut customer | Schedule a transfer",
+     "Manage scheduled transfers | Change a scheduled transfer",
+     "Next payment date for your paid plan | When is the next payment date for my pai"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Update my tax information | Why does Revolut need my tax residency a",
+     "Get a Pockets statement | Getting an account statement",
+     "Confirm your personal details again | Why am I being asked for this?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Fees for trading crypto | Fee pricing structure",
+     "What are the fees for Revolut Ramp? | Download a cryptocurrency statement",
+     "Why was I charged more than I was shown? | Selling crypto estimated costs"
+    ],
+    "first_rel_rank": 4
+   }
+  ]
+ },
+ "qa   | bge-base-en-v1.5      | hybrid": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.6307692307692307,
+  "hit@3": 0.7615384615384615,
+  "hit@5": 0.8461538461538461,
+  "mrr": 0.7046153846153845,
+  "ndcg@5": 0.5606988457352828,
+  "topic_recall@5": 0.7615384615384615,
+  "hit@3_by_tag": {
+   "paraphrase": 0.748,
+   "keyword": 1.0,
+   "fact": 0.667,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9576923076923077,
+  "gate_best_threshold": 0.6583296060562134,
+  "gate_balanced_acc": 0.9065934065934066,
+  "in_scope_score_min/median": [
+   0.56,
+   0.734
+  ],
+  "oos_score_median/max": [
+   0.521,
+   0.713
+  ],
+  "failures": [
+   {
+    "id": "g006",
+    "query": "I got married and need to update my surname",
+    "expected": [
+     "Change my name"
+    ],
+    "got": [
+     "Update my tax information | How to update my tax residences",
+     "The name on my card is incorrect | How do I use a Revolut virtual card?",
+     "How do I provide proof of address? | Your details"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g007",
+    "query": "I moved house, update my address",
+    "expected": [
+     "Change my address"
+    ],
+    "got": [
+     "How do I provide proof of address? | Your details",
+     "Will my account details change after my account is moved? | Your details will remain the same",
+     "Update my tax information | How to update my tax residences"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Manage scheduled transfers | Cancel a scheduled transfer",
+     "Create and manage custom categories for transactions | Deleting a custom category",
+     "Adding money to Pockets | Set up recurring transfers"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Can I reopen my closed account? | Reusing your account details",
+     "I want to cancel my transfer to a card | Transfers made by mistake",
+     "Can I reopen my closed account? | Account reactivation"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Joint account transfers | Transfers to other Revolut customers",
+     "Send or request money from other Revolut customers | How to send or request money"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "Promotional and free trials | How to change or cancel the plan in-app",
+     "ChatGPT | ChatGPT Go access",
+     "ChatGPT | Eligibility"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "One Day Tests | How to book a medical service",
+     "Freeletics | Day 100 milestone reward",
+     "NordVPN | NordVPN access"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g030",
+    "query": "someone phoned me claiming to be from the bank asking me to move my money",
+    "expected": [
+     "An urgent call out of the blue?",
+     "How can I keep my account safe from fraud?"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | Hidden accounts and transactions",
+     "Someone wants to give you a lot of money? | Summary",
+     "Have you been offered money to move funds? | Summary"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly",
+     "Authorised Push Payment fraud reimbursement | What is an Authorised Push Payment scam?",
+     "APP fraud reimbursement eligibility | Who is eligible?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | What should I do?",
+     "Card customisation | Card received without customisation",
+     "My physical card isn't working | My card is damaged"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "How to link a card to a Pocket and manage it | From your card's settings",
+     "Card payment fees and limits | Weekly spending limits",
+     "What is the IHG x Revolut Co-Branded Card? | Subscription tiers and benefits"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | Virtual disposable cards",
+     "How do I use a Revolut virtual card? | Manage your virtual card",
+     "Where can I use my Revolut card? | Declined card payments"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "How can my kid sign into the Revolut - Kids & Teens app? | The QR code has expired",
+     "My card was stolen. What should I do? | How do I use a Revolut virtual card?",
+     "Maximum active cards | Limit on getting new cards"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "Request a Revolut - Kids & Teens virtual card | Limitations",
+     "Revolut - Kids & Teens cards | Limitations",
+     "Can I accept multiple paid plan gifts? | Day 100 milestone reward"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Card payment fees and limits | Fees",
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g058",
+    "query": "tap to pay isn't working in shops",
+    "expected": [
+     "Why aren't my contactless payments working?"
+    ],
+    "got": [
+     "My physical card isn't working | My card isn't working with contactless",
+     "My physical card isn't working | My card isn't working for chip and PIN p",
+     "My physical card isn't working | My card is damaged"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency will I be charged in? | How Revolut determines the currency you'",
+     "Cash withdrawal limits and fees | Exchange fees",
+     "Move money automatically | Create balance automations"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "How do I close my account? | How do I upload a document?",
+     "Why are my statement balance and in-app balance different? | Download your currency account statement",
+     "Why was my card payment declined if I have enough funds? | Check if the card is linked to a Pocket"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g072",
+    "query": "how do I download a statement for my euro account",
+    "expected": [
+     "Download an account statement for a specific currency"
+    ],
+    "got": [
+     "Documents and statements for my Savings accounts | How to download a statement for an activ",
+     "Download transaction or top-up statement | How to download the transaction statemen",
+     "Documents and statements for my Savings accounts | How to download a statement for a closed"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Revolut Kids & Teens Save | Spare change round ups",
+     "Adding money to Pockets | Round up your spare change"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Where you can sign up for Revolut | How do I upload a document?",
+     "Getting started with Revolut | Do I have to pay to use Revolut?",
+     "Getting started with Revolut | Holding a single personal account."
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g079",
+    "query": "is revolut a bank in the UK now",
+    "expected": [
+     "Why is Revolut becoming a bank in the UK?"
+    ],
+    "got": [
+     "How does Revolut keep my money safe? | How does Revolut safeguard money for UK ",
+     "Will the transition affect my Pro products and services? | What will happen to my account when it's",
+     "Now that Revolut is a bank, how is my money protected? | How was my money protected before?"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Add money to your Savings account | Make a one-time deposit",
+     "Add money to your Savings account | What will happen to my account when it's",
+     "Kids & Teens Instant Access Savings | How to add or withdraw money"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Difficulty adding money with an easy bank transfer | Requesting money with a payment link",
+     "Why your card top-ups may be blocked | Requesting money with a payment link",
+     "Difficulty adding money with an easy bank transfer | Availability or incomplete authorisation"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download transaction or top-up statement | Information included in statement",
+     "Download your account confirmation | This document includes:",
+     "Download an account statement for a specific currency | Get a currency statement in-app"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g100",
+    "query": "send money to a visa card",
+    "expected": [
+     "Transferring funds to an external card",
+     "Which countries can I send a card transfer to?"
+    ],
+    "got": [
+     "Disruptions to adding money with Visa cards | Can I still use a Visa card to add money",
+     "Disruptions to adding money with Visa cards | What changes are being made by Visa?",
+     "Disruptions to adding money with Visa cards | More information"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Buy and sell crypto | Buy or sell crypto (crypto exchanges):",
+     "Why was I charged more than I was shown? | Selling crypto estimated costs",
+     "Why was I charged more than I was shown? | Buying crypto"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Setting up a Direct Debit | How to set up a Direct Debit",
+     "Auto top-ups | Help with auto top-ups",
+     "Auto top-ups | How to manage auto top-ups"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "Documents for the source of funds verification | Income from investments and financial as",
+     "How does sorting to investments work? | What investments can I sort my income in",
+     "How does sorting to investments work? | Funds transfer"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Update my tax information | Why does Revolut need my tax residency a",
+     "Get a Pockets statement | Getting an account statement",
+     "Confirm your personal details again | Why am I being asked for this?"
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "topic| bge-small-en-v1.5     | bm25  ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.43846153846153846,
+  "hit@3": 0.6230769230769231,
+  "hit@5": 0.6846153846153846,
+  "mrr": 0.5308974358974359,
+  "ndcg@5": 0.49079255177107883,
+  "topic_recall@5": 0.5801282051282052,
+  "hit@3_by_tag": {
+   "paraphrase": 0.591,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9681318681318681,
+  "gate_best_threshold": 0.6889594793319702,
+  "gate_balanced_acc": 0.921978021978022,
+  "in_scope_score_min/median": [
+   0.606,
+   0.769
+  ],
+  "oos_score_median/max": [
+   0.553,
+   0.741
+  ],
+  "failures": [
+   {
+    "id": "g002",
+    "query": "my phone got stolen, what should I do about my revolut account",
+    "expected": [
+     "Lost or stolen device"
+    ],
+    "got": [
+     "Urgent text from a kid or friend? | ",
+     "Have you been offered money to move funds? | ",
+     "My phone suddenly lost signal | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g003",
+    "query": "how can I verify who I am so I can use the app",
+    "expected": [
+     "Verify my identity",
+     "I'm unable to verify my identity"
+    ],
+    "got": [
+     "Manage my deposit cards | ",
+     "Paying a bill with new bank details? | ",
+     "Accessing the Retail Web App | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g004",
+    "query": "my ID document keeps getting rejected",
+    "expected": [
+     "I'm unable to verify my identity"
+    ],
+    "got": [
+     "Difficulty with selfie authentication | ",
+     "What is Revolut ID? | ",
+     "Sign in with face ID or fingerprint | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g006",
+    "query": "I got married and need to update my surname",
+    "expected": [
+     "Change my name"
+    ],
+    "got": [
+     "The name on my card is incorrect | ",
+     "Add a new wallet to withdraw crypto | ",
+     "Update on my chargeback case | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g007",
+    "query": "I moved house, update my address",
+    "expected": [
+     "Change my address"
+    ],
+    "got": [
+     "Accepted proof of address documents | ",
+     "Will my account details change after my account is moved? | ",
+     "Operating system and security updates | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Manage scheduled transfers | ",
+     "Create and manage custom categories for transactions | ",
+     "Add, edit, or delete a beneficiary | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | ",
+     "Met someone new online? | ",
+     "An urgent call out of the blue? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Linking an existing card | ",
+     "Feeling pressured or threatened? | ",
+     "I want to cancel my transfer to a card | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g017",
+    "query": "where can I get a confirmation that I have an account with you",
+    "expected": [
+     "Download your account confirmation"
+    ],
+    "got": [
+     "How to download a card confirmation document | ",
+     "My beneficiary has not received my card transfer | ",
+     "Download a transfer confirmation | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "Joint account transfers | ",
+     "Revolut Kids & Teens Save | ",
+     "More help with sending money via a payment link | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g019",
+    "query": "what do I get with the Metal plan",
+    "expected": [
+     "Metal plan"
+    ],
+    "got": [
+     "ClassPass | ",
+     "What are the fees for ordering a card? | ",
+     "Can I accept multiple paid plan gifts? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "ChatGPT | ",
+     "Promotional and free trials | ",
+     "What happens once the gifted paid plan duration ends? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "Ultra plan | ",
+     "What are partner benefits? | ",
+     "What are the fees for ordering a card? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g029",
+    "query": "I think I've been scammed, what do I do now",
+    "expected": [
+     "What should I do if I've been a victim of fraud?",
+     "How to report a suspicious call, email, link, or text"
+    ],
+    "got": [
+     "Pending crypto withdrawals | ",
+     "Activate a physical card | ",
+     "How do I close my account? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g033",
+    "query": "is my money safe if revolut goes bust",
+    "expected": [
+     "What will happen to my funds if Revolut goes bankrupt?",
+     "How does Revolut keep my money safe?"
+    ],
+    "got": [
+     "What are Revolut's safety features? | ",
+     "What happens if my joint account balance goes negative? | ",
+     "Why is my balance now negative? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g034",
+    "query": "my account was closed without warning",
+    "expected": [
+     "My account was restricted or closed",
+     "Understanding the account review process"
+    ],
+    "got": [
+     "How does Bulgaria adopting the Euro affect me? | ",
+     "Strange small charges on your card? | ",
+     "Dispute process and timelines | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | ",
+     "Buying something online? | ",
+     "An urgent call out of the blue? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "What are Revolut's safety features? | ",
+     "Lost or stolen device | ",
+     "Locked bootloader requirement for Android devices | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "What can I earn with my IHG subscription? | ",
+     "How does the IHG x Revolut launch promotion work? | ",
+     "What is included in my IHG subscription? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g045",
+    "query": "apple pay won't accept my revolut card",
+    "expected": [
+     "I can't add my card to Apple Pay"
+    ],
+    "got": [
+     "Revolut - Kids & Teens card management | ",
+     "Decline reasons on Apple Pay and Google Pay | ",
+     "Add money with Apple Pay or Google Pay | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "Strange small charges on your card? | ",
+     "How do I use a Revolut virtual card? | ",
+     "How does Revolut protect me against fraud? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "Revolut - Kids & Teens subscription bundles | ",
+     "How can I apply for the IHG Revolut co-branded card? | ",
+     "How do I get the Clear Sky debit card? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "I can't add my card to Apple Pay | ",
+     "Crypto payment fees, rates, and limits | ",
+     "Cryptocurrency networks | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g050",
+    "query": "send my card to my work address instead",
+    "expected": [
+     "Can I order my card to a different address?"
+    ],
+    "got": [
+     "Addresses supported for withdrawing and reverting crypto deposits | ",
+     "Which countries can I send a card transfer to? | ",
+     "Send (withdraw) crypto to an external address | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g051",
+    "query": "how much does a physical card cost to order",
+    "expected": [
+     "What are the fees for ordering a card?"
+    ],
+    "got": [
+     "Order a Joint account card | ",
+     "Order a physical card | ",
+     "Why was I charged more than I was shown? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "Card deposit limits and fees | ",
+     "I was charged extra by my bank for a Ramp payment. Why? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g056",
+    "query": "there is a transaction on my statement I don't recognise, how do I dispute it",
+    "expected": [
+     "Dispute a card payment",
+     "Report a card payment as a scam or fraud"
+    ],
+    "got": [
+     "Dispute process and timelines | ",
+     "How to cancel a dispute | ",
+     "Report a fraudulent ATM withdrawal | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g058",
+    "query": "tap to pay isn't working in shops",
+    "expected": [
+     "Why aren't my contactless payments working?"
+    ],
+    "got": [
+     "Add money with Apple Pay or Google Pay | ",
+     "My physical card isn't working | ",
+     "My physical card isn't working | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "How to withdraw a foreign currency | ",
+     "Tips for spending in a foreign currency | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "How does Bulgaria adopting the Euro affect me? | ",
+     "How does Bulgaria adopting the Euro affect me? | ",
+     "Bank transfer fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "I want to close my Joint account | ",
+     "How do I close my account? | ",
+     "Adding money to a Joint account | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g072",
+    "query": "how do I download a statement for my euro account",
+    "expected": [
+     "Download an account statement for a specific currency"
+    ],
+    "got": [
+     "Download transaction or top-up statement | ",
+     "Documents and statements for my Savings accounts | ",
+     "How does Bulgaria adopting the Euro affect me? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g073",
+    "query": "what is a pocket and how do I use it",
+    "expected": [
+     "Getting started with Pockets"
+    ],
+    "got": [
+     "What are Pro Pockets? | ",
+     "I can't find my Vaults | ",
+     "Setting up a virtual crypto card | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Switch your account to Revolut | ",
+     "Getting started with Revolut | ",
+     "Paid plan downgrade fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g079",
+    "query": "is revolut a bank in the UK now",
+    "expected": [
+     "Why is Revolut becoming a bank in the UK?"
+    ],
+    "got": [
+     "Now that Revolut is a bank, how is my money protected? | ",
+     "Will the transition affect my Pro products and services? | ",
+     "Will this affect my other Revolut products? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g082",
+    "query": "link my account from another bank to see everything in one place",
+    "expected": [
+     "How do I link an external account to Revolut?",
+     "Manage my external linked accounts in Revolut"
+    ],
+    "got": [
+     "How can I see my total wealth analytics? | ",
+     "What is Revolut ID? | ",
+     "How can I see my total wealth analytics? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "How does Revolut keep my money safe? | ",
+     "Kids & Teens Instant Access Savings | ",
+     "I want to cancel a bank transfer | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g088",
+    "query": "how long does it take for a transfer to another bank to arrive",
+    "expected": [
+     "Timeframes for transfers"
+    ],
+    "got": [
+     "I want to cancel a bank transfer | ",
+     "My beneficiary has not received my card transfer | ",
+     "Why is my incoming transfer pending? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Difficulty adding money with an easy bank transfer | ",
+     "Add money in one tap | ",
+     "Why your card top-ups may be blocked | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Someone wants to give you a lot of money? | ",
+     "Someone wants to give you a lot of money? | ",
+     "What currency account details are available for me? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g094",
+    "query": "schedule a payment to go out next week",
+    "expected": [
+     "Schedule a transfer"
+    ],
+    "got": [
+     "Dispute process and timelines | ",
+     "Setting up scheduled payments to another Revolut customer | ",
+     "What is Group Bills? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Security prices | ",
+     "Pay with Revolut Ramp | ",
+     "How can I get a full statement of my Ramp transaction? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Will my hardware be affected by the account transition? | ",
+     "Do I have an individual cryptocurrency wallet? | ",
+     "My phone suddenly lost signal | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g109",
+    "query": "max amount I can withdraw in crypto per day",
+    "expected": [
+     "Crypto withdrawal limits"
+    ],
+    "got": [
+     "Card payment fees and limits | ",
+     "Premium plan | ",
+     "Metal plan | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Setting up a Direct Debit | ",
+     "Manage Direct Debits | ",
+     "How to set up Direct Debits in Pro | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g113",
+    "query": "how much can I top up by card",
+    "expected": [
+     "Card deposit limits and fees"
+    ],
+    "got": [
+     "Auto top-ups | ",
+     "Why was I charged more than I was shown? | ",
+     "What is Revolut Pro and is it free? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "How are my investments with Revolut protected? | ",
+     "Have you been offered money to move funds? | ",
+     "I want to cancel a bank transfer | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Fees for trading crypto | ",
+     "Crypto payment fees, rates, and limits | ",
+     "Why was I charged more than I was shown? | "
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "topic| all-MiniLM-L6-v2      | dense ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7307692307692307,
+  "hit@3": 0.8384615384615385,
+  "hit@5": 0.9076923076923077,
+  "mrr": 0.7969230769230768,
+  "ndcg@5": 0.74754499644565,
+  "topic_recall@5": 0.825,
+  "hit@3_by_tag": {
+   "paraphrase": 0.835,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9357142857142857,
+  "gate_best_threshold": 0.5164621472358704,
+  "gate_balanced_acc": 0.8835164835164835,
+  "in_scope_score_min/median": [
+   0.297,
+   0.598
+  ],
+  "oos_score_median/max": [
+   0.213,
+   0.611
+  ],
+  "failures": [
+   {
+    "id": "g002",
+    "query": "my phone got stolen, what should I do about my revolut account",
+    "expected": [
+     "Lost or stolen device"
+    ],
+    "got": [
+     "How to report a suspicious call, email, link, or text | ",
+     "Difficulty logging in | ",
+     "Log in with a new phone number | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g010",
+    "query": "can I log in with my fingerprint",
+    "expected": [
+     "Sign in with face ID or fingerprint"
+    ],
+    "got": [
+     "Lost or stolen device | ",
+     "Difficulty logging in | ",
+     "Change passcode | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "Revtags | ",
+     "Add, edit, or delete a beneficiary | ",
+     "Requesting money with a payment link | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "Freeletics | ",
+     "Sleep Cycle | ",
+     "What are partner benefits? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g030",
+    "query": "someone phoned me claiming to be from the bank asking me to move my money",
+    "expected": [
+     "An urgent call out of the blue?",
+     "How can I keep my account safe from fraud?"
+    ],
+    "got": [
+     "Report a fraudulent transfer | ",
+     "Have you been offered money to move funds? | ",
+     "Have you been offered money to move funds? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g033",
+    "query": "is my money safe if revolut goes bust",
+    "expected": [
+     "What will happen to my funds if Revolut goes bankrupt?",
+     "How does Revolut keep my money safe?"
+    ],
+    "got": [
+     "Is my crypto safe with Revolut? | ",
+     "What are Revolut's safety features? | ",
+     "Will my account be at risk while it's being moved over? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g044",
+    "query": "a cash machine kept my card",
+    "expected": [
+     "My card has been swallowed by an ATM"
+    ],
+    "got": [
+     "Order a physical card | ",
+     "Strange small charges on your card? | ",
+     "How can I keep my account safe from fraud? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Can I cover intermediary bank fees upfront? | ",
+     "Tips for spending in a foreign currency | ",
+     "Bank transfer fees | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "Tips for spending in a foreign currency | ",
+     "Bank transfer fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g063",
+    "query": "why was a hold placed on my card at the petrol station",
+    "expected": [
+     "Card verification and pre-authorisation"
+    ],
+    "got": [
+     "Order a physical card | ",
+     "Why is my card transfer still pending? | ",
+     "Why can't I receive funds from this address? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g066",
+    "query": "which currencies can I spend with my card",
+    "expected": [
+     "What currencies are supported for spending?"
+    ],
+    "got": [
+     "Cards and currencies supported for adding money | ",
+     "What currency will I be charged in? | ",
+     "Transferring funds to an external card | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency account details are available for me? | ",
+     "Download an account statement for a specific currency | ",
+     "Fund my investment account | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g070",
+    "query": "are there extra fees for exchanging currency on the weekend",
+    "expected": [
+     "Currency exchange fees and limits",
+     "What exchange rates does Revolut offer?",
+     "Currency exchange orders"
+    ],
+    "got": [
+     "Fees for card payments in a foreign currency | ",
+     "Tips for spending in a foreign currency | ",
+     "Cash withdrawal limits and fees | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Why aren't my contactless payments working? | ",
+     "What if I don't have enough money in my bills Pocket? | ",
+     "Failed crypto deposits | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g094",
+    "query": "schedule a payment to go out next week",
+    "expected": [
+     "Schedule a transfer"
+    ],
+    "got": [
+     "Savings Challenge | ",
+     "Setting up scheduled payments to another Revolut customer | ",
+     "Next payment date for your paid plan | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g101",
+    "query": "how do I buy bitcoin",
+    "expected": [
+     "Buy and sell crypto"
+    ],
+    "got": [
+     "Setting up a virtual crypto card | ",
+     "Buying something online? | ",
+     "Crypto rates and spread | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Will my hardware be affected by the account transition? | ",
+     "How do I add funds to my Pro account? | ",
+     "Switch your account to Revolut | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Auto top-ups | ",
+     "Auto top-ups | ",
+     "How do I get the Clear Sky debit card? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g118",
+    "query": "receive my universal credit benefits in revolut",
+    "expected": [
+     "Receiving UK social benefits on Revolut"
+    ],
+    "got": [
+     "How do I access a partner benefit? | ",
+     "Lovable benefit | ",
+     "Uber One | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Spare change round ups | ",
+     "Adding money to Pockets | ",
+     "Currency exchange orders | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "What are the fees for Revolut Ramp? | ",
+     "Why was I charged more than I was shown? | ",
+     "Fees for card payments in a foreign currency | "
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "topic| all-MiniLM-L6-v2      | hybrid": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.6076923076923076,
+  "hit@3": 0.7769230769230769,
+  "hit@5": 0.8615384615384616,
+  "mrr": 0.7011538461538462,
+  "ndcg@5": 0.6624553093955027,
+  "topic_recall@5": 0.7762820512820513,
+  "hit@3_by_tag": {
+   "paraphrase": 0.765,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9357142857142857,
+  "gate_best_threshold": 0.5164621472358704,
+  "gate_balanced_acc": 0.8835164835164835,
+  "in_scope_score_min/median": [
+   0.297,
+   0.598
+  ],
+  "oos_score_median/max": [
+   0.213,
+   0.611
+  ],
+  "failures": [
+   {
+    "id": "g002",
+    "query": "my phone got stolen, what should I do about my revolut account",
+    "expected": [
+     "Lost or stolen device"
+    ],
+    "got": [
+     "My card was stolen. What should I do? | ",
+     "Difficulty logging in | ",
+     "Log in with a new phone number | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g007",
+    "query": "I moved house, update my address",
+    "expected": [
+     "Change my address"
+    ],
+    "got": [
+     "Will my account details change after my account is moved? | ",
+     "Accepted proof of address documents | ",
+     "Update my tax information | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Can I keep my e-money account? | ",
+     "Add money to your Savings account | ",
+     "Add, edit, or delete a beneficiary | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Urgent text from a kid or friend? | ",
+     "An urgent call out of the blue? | ",
+     "I sent a transfer to the wrong Revolut customer | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Can I reopen my closed account? | ",
+     "I can't send a transfer or create a recipient | ",
+     "Where can I find my Revolut Pro account in-app? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | ",
+     "Send or request money from other Revolut customers | ",
+     "Sending and requesting money with a payment link | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "Promotional and free trials | ",
+     "Cancelling your scheduled plan downgrade | ",
+     "ChatGPT | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "What are partner benefits? | ",
+     "How do I access a partner benefit? | ",
+     "Freeletics | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g029",
+    "query": "I think I've been scammed, what do I do now",
+    "expected": [
+     "What should I do if I've been a victim of fraud?",
+     "How to report a suspicious call, email, link, or text"
+    ],
+    "got": [
+     "Report a fraudulent transfer | ",
+     "Have you been offered money to move funds? | ",
+     "How to contact Revolut Support | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | ",
+     "My beneficiary has not received my card transfer | ",
+     "My card was stolen. What should I do? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Lost or stolen device | ",
+     "Revolut - Kids & Teens cards | ",
+     "Card security settings | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "Strange small charges on your card? | ",
+     "How do I use a Revolut virtual card? | ",
+     "Revolut Chrome Extension | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "How do I get the Clear Sky debit card? | ",
+     "Maximum active cards | ",
+     "My card was stolen. What should I do? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "Revolut - Kids & Teens cards | ",
+     "Request a Revolut - Kids & Teens virtual card | ",
+     "How to link a card to a Pocket and manage it | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "Card deposit limits and fees | ",
+     "Bank transfer fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g058",
+    "query": "tap to pay isn't working in shops",
+    "expected": [
+     "Why aren't my contactless payments working?"
+    ],
+    "got": [
+     "Add money with Apple Pay or Google Pay | ",
+     "My physical card isn't working | ",
+     "My physical card isn't working | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "Tips for spending in a foreign currency | ",
+     "Bank transfer fees | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "How to withdraw a foreign currency | ",
+     "What currency will I be charged in? | ",
+     "Bank transfer fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "Why are my statement balance and in-app balance different? | ",
+     "How do I close my account? | ",
+     "Pending crypto deposits | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Getting started with Revolut | ",
+     "Revolut - Kids & Teens payments | ",
+     "Revolut - Kids & Teens Referrals | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Add money to your Savings account | ",
+     "Savings Challenge | ",
+     "Savings Challenge | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Difficulty adding money with an easy bank transfer | ",
+     "Why your card top-ups may be blocked | ",
+     "What if I don't have enough money in my bills Pocket? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download your account confirmation | ",
+     "What currency account details are available for me? | ",
+     "Add, edit, or delete a beneficiary | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Why was I charged more than I was shown? | ",
+     "Buy and sell crypto | ",
+     "Security prices | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Will my hardware be affected by the account transition? | ",
+     "How do I add funds to my Pro account? | ",
+     "Do I have an individual cryptocurrency wallet? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "How do I get the Clear Sky debit card? | ",
+     "Setting up a Direct Debit | ",
+     "Auto top-ups | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "Fund my investment account | ",
+     "How do I move money out of my Revolut Pro account? | ",
+     "How are the funds in my investment account protected? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Spare change round ups | ",
+     "Adding money to Pockets | ",
+     "Currency exchange orders | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Fees for trading crypto | ",
+     "Why was I charged more than I was shown? | ",
+     "Crypto payment fees, rates, and limits | "
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "topic| bge-small-en-v1.5     | dense ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7615384615384615,
+  "hit@3": 0.9153846153846154,
+  "hit@5": 0.9461538461538461,
+  "mrr": 0.8351282051282051,
+  "ndcg@5": 0.7959627081150005,
+  "topic_recall@5": 0.8801282051282051,
+  "hit@3_by_tag": {
+   "paraphrase": 0.922,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9681318681318681,
+  "gate_best_threshold": 0.6889594793319702,
+  "gate_balanced_acc": 0.921978021978022,
+  "in_scope_score_min/median": [
+   0.606,
+   0.769
+  ],
+  "oos_score_median/max": [
+   0.553,
+   0.741
+  ],
+  "failures": [
+   {
+    "id": "g023",
+    "query": "do paid plans come with a VPN",
+    "expected": [
+     "NordVPN"
+    ],
+    "got": [
+     "Gifting a paid plan | ",
+     "Discounts for loyal customers | ",
+     "Receiving paid plan gifts | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g030",
+    "query": "someone phoned me claiming to be from the bank asking me to move my money",
+    "expected": [
+     "An urgent call out of the blue?",
+     "How can I keep my account safe from fraud?"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | ",
+     "Have you been offered money to move funds? | ",
+     "Someone wants to give you a lot of money? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g031",
+    "query": "will I get my money back if I was tricked into sending a payment",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement requirements"
+    ],
+    "got": [
+     "I want to cancel my transfer to a card | ",
+     "Why has my card payment been reverted? | ",
+     "Authorised Push Payment fraud reimbursement exclusions | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g066",
+    "query": "which currencies can I spend with my card",
+    "expected": [
+     "What currencies are supported for spending?"
+    ],
+    "got": [
+     "Cards and currencies supported for adding money | ",
+     "Supported currencies for holding | ",
+     "Which countries can I send a card transfer to? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "Why are my statement balance and in-app balance different? | ",
+     "Download an account statement for a specific currency | ",
+     "Fund my investment account | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g070",
+    "query": "are there extra fees for exchanging currency on the weekend",
+    "expected": [
+     "Currency exchange fees and limits",
+     "What exchange rates does Revolut offer?",
+     "Currency exchange orders"
+    ],
+    "got": [
+     "Fees for card payments in a foreign currency | ",
+     "Cash withdrawal limits and fees | ",
+     "Tips for spending in a foreign currency | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g088",
+    "query": "how long does it take for a transfer to another bank to arrive",
+    "expected": [
+     "Timeframes for transfers"
+    ],
+    "got": [
+     "My beneficiary has not received my card transfer | ",
+     "Why is my incoming transfer pending? | ",
+     "Why was my outbound bank transfer reverted? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Difficulty adding money with an easy bank transfer | ",
+     "Why is my balance now negative? | ",
+     "My card deposit didn't work | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download your account confirmation | ",
+     "Download transaction or top-up statement | ",
+     "Add, edit, or delete a beneficiary | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | ",
+     "What should I do if I've been a victim of fraud? | ",
+     "Promotional and free trials | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Crypto payment fees, rates, and limits | ",
+     "Fees for trading crypto | ",
+     "I was charged extra by my bank for a Ramp payment. Why? | "
+    ],
+    "first_rel_rank": 5
+   }
+  ]
+ },
+ "topic| bge-small-en-v1.5     | hybrid": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.6384615384615384,
+  "hit@3": 0.7923076923076923,
+  "hit@5": 0.8538461538461538,
+  "mrr": 0.7182051282051283,
+  "ndcg@5": 0.6748006015216397,
+  "topic_recall@5": 0.7673076923076924,
+  "hit@3_by_tag": {
+   "paraphrase": 0.783,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9681318681318681,
+  "gate_best_threshold": 0.6889594793319702,
+  "gate_balanced_acc": 0.921978021978022,
+  "in_scope_score_min/median": [
+   0.606,
+   0.769
+  ],
+  "oos_score_median/max": [
+   0.553,
+   0.741
+  ],
+  "failures": [
+   {
+    "id": "g007",
+    "query": "I moved house, update my address",
+    "expected": [
+     "Change my address"
+    ],
+    "got": [
+     "Accepted proof of address documents | ",
+     "Will my account details change after my account is moved? | ",
+     "How do I provide proof of address? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Create and manage custom categories for transactions | ",
+     "What do I need to do to move my account to a bank account? | ",
+     "Managing joint account ownership | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | ",
+     "Urgent text from a kid or friend? | ",
+     "An urgent call out of the blue? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Can I reopen my closed account? | ",
+     "I can't send a transfer or create a recipient | ",
+     "I want to cancel my transfer to a card | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "Sending and requesting money with a payment link | ",
+     "More help with sending money via a payment link | ",
+     "Send or request money from other Revolut customers | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "Promotional and free trials | ",
+     "Cancelling your scheduled plan downgrade | ",
+     "ChatGPT | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "Freeletics | ",
+     "Ultra plan | ",
+     "What are partner benefits? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g029",
+    "query": "I think I've been scammed, what do I do now",
+    "expected": [
+     "What should I do if I've been a victim of fraud?",
+     "How to report a suspicious call, email, link, or text"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | ",
+     "Report a fraudulent transfer | ",
+     "Paying a bill with new bank details? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g031",
+    "query": "will I get my money back if I was tricked into sending a payment",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement requirements"
+    ],
+    "got": [
+     "What should I do if I've been a victim of fraud? | ",
+     "Have you been offered money to move funds? | ",
+     "Delayed (offline) card payments | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | ",
+     "My beneficiary has not received my card transfer | ",
+     "Card customisation | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Card security settings | ",
+     "Lost or stolen device | ",
+     "Reactivate a card | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How do I use a Revolut virtual card? | ",
+     "How does Revolut protect me against fraud? | ",
+     "Revolut Chrome Extension | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "My card was stolen. What should I do? | ",
+     "Order a physical card | ",
+     "Card customisation | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "Request a Revolut - Kids & Teens virtual card | ",
+     "Revolut - Kids & Teens cards | ",
+     "How to link a card to a Pocket and manage it | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "What is Dynamic Currency Conversion (DCC)? | ",
+     "I was charged extra by my bank for a Ramp payment. Why? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g058",
+    "query": "tap to pay isn't working in shops",
+    "expected": [
+     "Why aren't my contactless payments working?"
+    ],
+    "got": [
+     "My physical card isn't working | ",
+     "My physical card isn't working | ",
+     "Add money with Apple Pay or Google Pay | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "How does Bulgaria adopting the Euro affect me? | ",
+     "How does converting cryptocurrency to fiat currency work? | ",
+     "How does Bulgaria adopting the Euro affect me? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "How do I close my account? | ",
+     "Why are my statement balance and in-app balance different? | ",
+     "Pending crypto deposits | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Getting started with Revolut | ",
+     "Revolut - Kids & Teens payments | ",
+     "Where you can sign up for Revolut | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Add money to your Savings account | ",
+     "Savings Challenge | ",
+     "Kids & Teens Instant Access Savings | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Difficulty adding money with an easy bank transfer | ",
+     "Why your card top-ups may be blocked | ",
+     "What if I don't have enough money in my bills Pocket? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download your account confirmation | ",
+     "Someone wants to give you a lot of money? | ",
+     "I can't send a transfer or create a recipient | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Why was I charged more than I was shown? | ",
+     "Buy and sell crypto | ",
+     "Crypto withdrawal fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g111",
+    "query": "how do I top up with my debit card",
+    "expected": [
+     "How to add money with a card"
+    ],
+    "got": [
+     "Setting up a Direct Debit | ",
+     "Auto top-ups | ",
+     "Auto top-ups | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "How does sorting to investments work? | ",
+     "Fund my investment account | ",
+     "How do I move money out of my Revolut Pro account? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | ",
+     "What should I do if I've been a victim of fraud? | ",
+     "Promotional and free trials | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Crypto payment fees, rates, and limits | ",
+     "Fees for trading crypto | ",
+     "I was charged extra by my bank for a Ramp payment. Why? | "
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "topic| bge-base-en-v1.5      | dense ": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7615384615384615,
+  "hit@3": 0.9153846153846154,
+  "hit@5": 0.9615384615384616,
+  "mrr": 0.8398717948717949,
+  "ndcg@5": 0.8068199083472288,
+  "topic_recall@5": 0.8852564102564103,
+  "hit@3_by_tag": {
+   "paraphrase": 0.913,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9631868131868132,
+  "gate_best_threshold": 0.6386498212814331,
+  "gate_balanced_acc": 0.9065934065934066,
+  "in_scope_score_min/median": [
+   0.551,
+   0.722
+  ],
+  "oos_score_median/max": [
+   0.514,
+   0.69
+  ],
+  "failures": [
+   {
+    "id": "g030",
+    "query": "someone phoned me claiming to be from the bank asking me to move my money",
+    "expected": [
+     "An urgent call out of the blue?",
+     "How can I keep my account safe from fraud?"
+    ],
+    "got": [
+     "Have you been offered money to move funds? | ",
+     "Feeling pressured or threatened? | ",
+     "Have you been offered money to move funds? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g031",
+    "query": "will I get my money back if I was tricked into sending a payment",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement requirements"
+    ],
+    "got": [
+     "Why has my card payment been reverted? | ",
+     "Have you been offered money to move funds? | ",
+     "I received a transfer from an unknown sender | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "What currency will I be charged in? | ",
+     "Tips for spending in a foreign currency | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency will I be charged in? | ",
+     "Why are my statement balance and in-app balance different? | ",
+     "Sending money from Revolut to a bank account | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g070",
+    "query": "are there extra fees for exchanging currency on the weekend",
+    "expected": [
+     "Currency exchange fees and limits",
+     "What exchange rates does Revolut offer?",
+     "Currency exchange orders"
+    ],
+    "got": [
+     "Fees for card payments in a foreign currency | ",
+     "Cash withdrawal limits and fees | ",
+     "Tips for spending in a foreign currency | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g079",
+    "query": "is revolut a bank in the UK now",
+    "expected": [
+     "Why is Revolut becoming a bank in the UK?"
+    ],
+    "got": [
+     "Now that Revolut is a bank, how is my money protected? | ",
+     "What's Revolut's official name and address? | ",
+     "Who regulates Revolut Bank and where can I complain? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g088",
+    "query": "how long does it take for a transfer to another bank to arrive",
+    "expected": [
+     "Timeframes for transfers"
+    ],
+    "got": [
+     "My beneficiary has not received my card transfer | ",
+     "Why is my incoming transfer pending? | ",
+     "Why is my transfer to a bank account still pending? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download your account confirmation | ",
+     "Download transaction or top-up statement | ",
+     "Download an account statement for a specific currency | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g094",
+    "query": "schedule a payment to go out next week",
+    "expected": [
+     "Schedule a transfer"
+    ],
+    "got": [
+     "Setting up scheduled payments to another Revolut customer | ",
+     "Next payment date for your paid plan | ",
+     "Manage scheduled transfers | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g101",
+    "query": "how do I buy bitcoin",
+    "expected": [
+     "Buy and sell crypto"
+    ],
+    "got": [
+     "Buying something online? | ",
+     "Buying something online? | ",
+     "Crypto spare change | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Get a Pockets statement | ",
+     "Update my tax information | ",
+     "Confirm your personal details again | "
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "topic| bge-base-en-v1.5      | hybrid": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.6230769230769231,
+  "hit@3": 0.8153846153846154,
+  "hit@5": 0.8538461538461538,
+  "mrr": 0.7123076923076923,
+  "ndcg@5": 0.6728017512193215,
+  "topic_recall@5": 0.7621794871794872,
+  "hit@3_by_tag": {
+   "paraphrase": 0.809,
+   "keyword": 1.0,
+   "fact": 1.0,
+   "typo": 0.333
+  },
+  "oos_auroc": 0.9631868131868132,
+  "gate_best_threshold": 0.6386498212814331,
+  "gate_balanced_acc": 0.9065934065934066,
+  "in_scope_score_min/median": [
+   0.551,
+   0.722
+  ],
+  "oos_score_median/max": [
+   0.514,
+   0.69
+  ],
+  "failures": [
+   {
+    "id": "g007",
+    "query": "I moved house, update my address",
+    "expected": [
+     "Change my address"
+    ],
+    "got": [
+     "Will my account details change after my account is moved? | ",
+     "Accepted proof of address documents | ",
+     "How do I provide proof of address? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g008",
+    "query": "how do I permanently delete my account",
+    "expected": [
+     "How do I close my account?"
+    ],
+    "got": [
+     "Create and manage custom categories for transactions | ",
+     "Add, edit, or delete a beneficiary | ",
+     "Manage scheduled transfers | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | ",
+     "Urgent text from a kid or friend? | ",
+     "An urgent call out of the blue? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Can I reopen my closed account? | ",
+     "I want to cancel my transfer to a card | ",
+     "I can't send a transfer or create a recipient | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | ",
+     "Joint account transfers | ",
+     "Difficulty adding money with an easy bank transfer | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "Promotional and free trials | ",
+     "ChatGPT | ",
+     "Cancelling your scheduled plan downgrade | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "What are partner benefits? | ",
+     "Freeletics | ",
+     "Paid plan payment status | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g029",
+    "query": "I think I've been scammed, what do I do now",
+    "expected": [
+     "What should I do if I've been a victim of fraud?",
+     "How to report a suspicious call, email, link, or text"
+    ],
+    "got": [
+     "Report a fraudulent transfer | ",
+     "Failed crypto withdrawals | ",
+     "My card has been used fraudulently | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g040",
+    "query": "my new card never arrived",
+    "expected": [
+     "I ordered a card and it didn't arrive"
+    ],
+    "got": [
+     "I received a card that I had marked as undelivered | ",
+     "My beneficiary has not received my card transfer | ",
+     "Card customisation | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Card security settings | ",
+     "Reactivate a card | ",
+     "My account was restricted or closed | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | ",
+     "How do I use a Revolut virtual card? | ",
+     "My single-use virtual card isn't working | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "My card was stolen. What should I do? | ",
+     "Request a Revolut - Kids & Teens virtual card | ",
+     "Revolut - Kids & Teens subscription bundles | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g049",
+    "query": "how many cards can I have at the same time",
+    "expected": [
+     "Maximum active cards"
+    ],
+    "got": [
+     "Revolut - Kids & Teens cards | ",
+     "Request a Revolut - Kids & Teens virtual card | ",
+     "How to link a card to a Pocket and manage it | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | ",
+     "What is Dynamic Currency Conversion (DCC)? | ",
+     "Card deposit limits and fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency will I be charged in? | ",
+     "Cash withdrawal limits and fees | ",
+     "How does Bulgaria adopting the Euro affect me? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g071",
+    "query": "why is my balance below zero",
+    "expected": [
+     "Why is my balance now negative?"
+    ],
+    "got": [
+     "Why are my statement balance and in-app balance different? | ",
+     "Pending crypto deposits | ",
+     "How do I close my account? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Getting started with Revolut | ",
+     "Where you can sign up for Revolut | ",
+     "Revolut - Kids & Teens payments | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g079",
+    "query": "is revolut a bank in the UK now",
+    "expected": [
+     "Why is Revolut becoming a bank in the UK?"
+    ],
+    "got": [
+     "Now that Revolut is a bank, how is my money protected? | ",
+     "Will the transition affect my Pro products and services? | ",
+     "Who regulates Revolut Bank and where can I complain? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g086",
+    "query": "take money out of my savings",
+    "expected": [
+     "Withdraw from your Savings account"
+    ],
+    "got": [
+     "Kids & Teens Instant Access Savings | ",
+     "Add money to your Savings account | ",
+     "Savings Challenge | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Download your account confirmation | ",
+     "Someone wants to give you a lot of money? | ",
+     "Will my account details change after my account is moved? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g102",
+    "query": "what does it cost to trade crypto",
+    "expected": [
+     "Fees for trading crypto"
+    ],
+    "got": [
+     "Why was I charged more than I was shown? | ",
+     "Buy and sell crypto | ",
+     "Crypto withdrawal fees | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g122",
+    "query": "how do I take money out of my investment account",
+    "expected": [
+     "Withdraw funds from my Investment account"
+    ],
+    "got": [
+     "How does sorting to investments work? | ",
+     "How are the funds in my investment account protected? | ",
+     "How are my investments with Revolut protected? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Get a Pockets statement | ",
+     "Update my tax information | ",
+     "Confirm your personal details again | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g127",
+    "query": "crypto widthdrawal fees",
+    "expected": [
+     "Crypto withdrawal fees"
+    ],
+    "got": [
+     "Fees for trading crypto | ",
+     "Crypto payment fees, rates, and limits | ",
+     "Why was I charged more than I was shown? | "
+    ],
+    "first_rel_rank": null
+   }
+  ]
+ },
+ "qa   | bge-small-en-v1.5     | hybrid+rerank": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.676923076923077,
+  "hit@3": 0.823076923076923,
+  "hit@5": 0.9,
+  "mrr": 0.7561538461538463,
+  "ndcg@5": 0.6158732743557275,
+  "topic_recall@5": 0.8121794871794873,
+  "hit@3_by_tag": {
+   "paraphrase": 0.826,
+   "keyword": 0.889,
+   "fact": 0.667,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9763736263736263,
+  "gate_best_threshold": 0.6878791451454163,
+  "gate_balanced_acc": 0.9335164835164835,
+  "in_scope_score_min/median": [
+   0.613,
+   0.78
+  ],
+  "oos_score_median/max": [
+   0.563,
+   0.738
+  ],
+  "failures": [
+   {
+    "id": "g002",
+    "query": "my phone got stolen, what should I do about my revolut account",
+    "expected": [
+     "Lost or stolen device"
+    ],
+    "got": [
+     "My card was stolen. What should I do? | How do I use a Revolut virtual card?",
+     "What are Revolut's safety features? | Is my information safe with Revolut?",
+     "What should I do if I've been a victim of fraud? | Step 1: secure your account immediately"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Trading customer support | Contact us",
+     "I sent a transfer to the wrong Revolut customer | The recipient isn't answering my message",
+     "Trading customer support | Types of support we don't provide"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | Hidden accounts and transactions",
+     "I want to cancel my transfer to a card | Transfers made by mistake",
+     "I can't send a transfer or create a recipient | I can't create a recipient"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "More help with sending money via a payment link | Why is my payment link transfer pending?",
+     "Joint account transfers | Transfers to other Revolut customers"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "ChatGPT | Eligibility",
+     "ChatGPT | ChatGPT Go access",
+     "Promotional and free trials | How to change or cancel the plan in-app"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g023",
+    "query": "do paid plans come with a VPN",
+    "expected": [
+     "NordVPN"
+    ],
+    "got": [
+     "Receiving paid plan gifts | What if I'm on an annual plan and get gi",
+     "Receiving paid plan gifts | How to accept a paid plan gift",
+     "Receiving paid plan gifts | What if I'm on a paid plan already?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "What are partner benefits? | About partner benefits",
+     "What are partner benefits? | Check your eligibility",
+     "Ultra plan | Plan benefits"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "APP fraud reimbursement eligibility | Who is eligible?",
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly",
+     "Authorised Push Payment fraud reimbursement exclusions | Hidden accounts and transactions"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "How can I keep my account safe from fraud? | Secure your Revolut account",
+     "My card payment is pending | Can I cancel a pending card payment?",
+     "Lost or stolen device | If you still have access to your account"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "Requesting money with a payment link | Limits and timeframes",
+     "How does Revolut Pro cashback work and how can I boost it? | How can I boost my cashback rate?",
+     "What can I earn with my IHG subscription? | Welcome offer points"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "Strange small charges on your card? | Safety best practices",
+     "How does Revolut protect me against fraud? | Virtual disposable cards",
+     "Revolut Chrome Extension | What is Revolut Pay?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "Card customisation | Card received without customisation",
+     "Maximum active cards | Limit on getting new cards",
+     "My card was stolen. What should I do? | How do I use a Revolut virtual card?"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Tips for spending in a foreign currency | Review your currency exchange allowance "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Always pay in the local currency"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g061",
+    "query": "the shop hasn't refunded me",
+    "expected": [
+     "Problems with a refund"
+    ],
+    "got": [
+     "I want to cancel a bank transfer | Recipient's bank can't refund my transfe",
+     "Why has my card payment been reverted? | What is Revolut Pay?",
+     "Dispute process and timelines | Final assessment before resolution"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "How does converting cryptocurrency to fiat currency work? | Download a cryptocurrency statement",
+     "What currency will I be charged in? | How Revolut determines the currency you'",
+     "Why are my statement balance and in-app balance different? | Download your currency account statement"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Revolut Kids & Teens Save | Spare change round ups",
+     "Adding money to Pockets | Round up your spare change"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Revolut - Kids & Teens Referrals | What are Kids & Teens Referrals?",
+     "Where you can sign up for Revolut | How do I upload a document?",
+     "Revolut - Kids & Teens payments | Minimum age for payments"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "What if I don't have enough money in my bills Pocket? | What will happen to my account when it's",
+     "Why is my balance now negative? | It could be a delayed payment",
+     "Difficulty adding money with an easy bank transfer | External bank errors or rejections"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Someone wants to give you a lot of money? | Hidden accounts and transactions",
+     "Download transaction or top-up statement | Information included in statement",
+     "Add, edit, or delete a beneficiary | How to edit or delete a beneficiary"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g100",
+    "query": "send money to a visa card",
+    "expected": [
+     "Transferring funds to an external card",
+     "Which countries can I send a card transfer to?"
+    ],
+    "got": [
+     "Disruptions to adding money with Visa cards | What changes are being made by Visa?",
+     "Disruptions to adding money with Visa cards | Can I still use a Visa card to add money",
+     "Disruptions to adding money with Visa cards | More information"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Update my tax information | Why does Revolut need my tax residency a",
+     "What should I do if I've been a victim of fraud? | Step 2: report the fraud",
+     "Report a fraudulent transfer | Secure your account"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g129",
+    "query": "upgrade to premium",
+    "expected": [
+     "Upgrade my plan",
+     "Premium plan"
+    ],
+    "got": [
+     "Standard plan | Day 100 milestone reward",
+     "Order a Joint account card | Delivery",
+     "What if I upgrade, downgrade, or cancel my subscription? | Upgrading from Essential to Elite"
+    ],
+    "first_rel_rank": 5
+   }
+  ]
+ },
+ "qa   | bge-base-en-v1.5      | hybrid+rerank": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.676923076923077,
+  "hit@3": 0.823076923076923,
+  "hit@5": 0.9,
+  "mrr": 0.7561538461538463,
+  "ndcg@5": 0.612135225561699,
+  "topic_recall@5": 0.8121794871794873,
+  "hit@3_by_tag": {
+   "paraphrase": 0.826,
+   "keyword": 0.889,
+   "fact": 0.667,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9576923076923077,
+  "gate_best_threshold": 0.6583296060562134,
+  "gate_balanced_acc": 0.9065934065934066,
+  "in_scope_score_min/median": [
+   0.56,
+   0.734
+  ],
+  "oos_score_median/max": [
+   0.521,
+   0.713
+  ],
+  "failures": [
+   {
+    "id": "g002",
+    "query": "my phone got stolen, what should I do about my revolut account",
+    "expected": [
+     "Lost or stolen device"
+    ],
+    "got": [
+     "My card was stolen. What should I do? | How do I use a Revolut virtual card?",
+     "What are Revolut's safety features? | Is my information safe with Revolut?",
+     "What should I do if I've been a victim of fraud? | Step 1: secure your account immediately"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Trading customer support | Contact us",
+     "Trading customer support | Types of support we don't provide",
+     "ClassPass | ClassPass access"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | Hidden accounts and transactions",
+     "I want to cancel my transfer to a card | Transfers made by mistake",
+     "I can't send a transfer or create a recipient | I can't create a recipient"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | Change the amount",
+     "Joint account transfers | Transfers to other Revolut customers",
+     "Sending and requesting money with a payment link | How to create a payment link"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "ChatGPT | Eligibility",
+     "ChatGPT | ChatGPT Go access",
+     "Promotional and free trials | How to change or cancel the plan in-app"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g023",
+    "query": "do paid plans come with a VPN",
+    "expected": [
+     "NordVPN"
+    ],
+    "got": [
+     "Receiving paid plan gifts | What if I'm on an annual plan and get gi",
+     "Receiving paid plan gifts | How to accept a paid plan gift",
+     "Receiving paid plan gifts | What if I'm on a paid plan already?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "What are partner benefits? | About partner benefits",
+     "Ultra plan | Plan benefits",
+     "NordVPN | NordVPN access"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g032",
+    "query": "what is the maximum amount I can be refunded for authorised push payment fraud",
+    "expected": [
+     "Authorised Push Payment fraud reimbursement requirements",
+     "APP fraud reimbursement eligibility",
+     "Authorised Push Payment fraud reimbursement",
+     "Authorised Push Payment fraud reimbursement exclusions"
+    ],
+    "got": [
+     "APP fraud reimbursement eligibility | Who is eligible?",
+     "Authorised Push Payment fraud reimbursement requirements | You must act promptly",
+     "Authorised Push Payment fraud reimbursement exclusions | Hidden accounts and transactions"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "How can I keep my account safe from fraud? | Secure your Revolut account",
+     "My card payment is pending | Can I cancel a pending card payment?",
+     "Lost or stolen device | If you still have access to your account"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "Requesting money with a payment link | Limits and timeframes",
+     "How does Revolut Pro cashback work and how can I boost it? | How can I boost my cashback rate?",
+     "What can I earn with my IHG subscription? | Welcome offer points"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "Strange small charges on your card? | Safety best practices",
+     "How does Revolut protect me against fraud? | Virtual disposable cards",
+     "Revolut Chrome Extension | What is Revolut Pay?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g055",
+    "query": "do you charge me when I pay in another currency abroad",
+    "expected": [
+     "Fees for card payments in a foreign currency"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Always pay in the local currency",
+     "Tips for spending in a foreign currency | Review your currency exchange allowance "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g060",
+    "query": "a merchant asked me whether to pay in pounds or the local currency",
+    "expected": [
+     "What is Dynamic Currency Conversion (DCC)?",
+     "What currency will I be charged in?"
+    ],
+    "got": [
+     "Why did the merchant charge a fee for my card payment? | How can I avoid merchant conversion fees",
+     "Why did the merchant charge a fee for my card payment? | What is Revolut Pay?",
+     "Tips for spending in a foreign currency | Always pay in the local currency"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g061",
+    "query": "the shop hasn't refunded me",
+    "expected": [
+     "Problems with a refund"
+    ],
+    "got": [
+     "What fees and refunds apply if I change my subscription? | Elite subscription cancellation",
+     "Why has my card payment been reverted? | What is Revolut Pay?",
+     "Dispute process and timelines | Final assessment before resolution"
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "How does converting cryptocurrency to fiat currency work? | Download a cryptocurrency statement",
+     "What currency will I be charged in? | How Revolut determines the currency you'",
+     "Why are my statement balance and in-app balance different? | Download your currency account statement"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g074",
+    "query": "round up my purchases and save the change",
+    "expected": [
+     "Spare change round ups"
+    ],
+    "got": [
+     "Add money to your Savings account | Round up everyday card purchases",
+     "Revolut Kids & Teens Save | Spare change round ups",
+     "Adding money to Pockets | Round up your spare change"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Revolut - Kids & Teens Referrals | What are Kids & Teens Referrals?",
+     "Where you can sign up for Revolut | How do I upload a document?",
+     "Revolut - Kids & Teens payments | Minimum age for payments"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "Why is my balance now negative? | It could be a delayed payment",
+     "My card payment is pending | Can I cancel a pending card payment?",
+     "Difficulty adding money with an easy bank transfer | External bank errors or rejections"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Someone wants to give you a lot of money? | Hidden accounts and transactions",
+     "Download transaction or top-up statement | Information included in statement",
+     "Add, edit, or delete a beneficiary | How to edit or delete a beneficiary"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g100",
+    "query": "send money to a visa card",
+    "expected": [
+     "Transferring funds to an external card",
+     "Which countries can I send a card transfer to?"
+    ],
+    "got": [
+     "Disruptions to adding money with Visa cards | What changes are being made by Visa?",
+     "Disruptions to adding money with Visa cards | Can I still use a Visa card to add money",
+     "Disruptions to adding money with Visa cards | More information"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g103",
+    "query": "move my coins to my own hardware wallet",
+    "expected": [
+     "Send (withdraw) crypto to an external address",
+     "Add a new wallet to withdraw crypto"
+    ],
+    "got": [
+     "Do I have an individual cryptocurrency wallet? | Download a cryptocurrency statement",
+     "Revolut crypto features and products | Sending crypto to and from external addr",
+     "Have you been offered money to move funds? | Hidden accounts and transactions"
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Update my tax information | Why does Revolut need my tax residency a",
+     "Add money to your Savings account | Set up recurring deposits",
+     "Confirm your personal details again | Why am I being asked for this?"
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g129",
+    "query": "upgrade to premium",
+    "expected": [
+     "Upgrade my plan",
+     "Premium plan"
+    ],
+    "got": [
+     "Standard plan | Day 100 milestone reward",
+     "Order a Joint account card | Delivery",
+     "What if I upgrade, downgrade, or cancel my subscription? | Upgrading from Essential to Elite"
+    ],
+    "first_rel_rank": 5
+   }
+  ]
+ },
+ "topic| bge-small-en-v1.5     | hybrid+rerank": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7153846153846154,
+  "hit@3": 0.8615384615384616,
+  "hit@5": 0.9307692307692308,
+  "mrr": 0.7943589743589744,
+  "ndcg@5": 0.7499002237760679,
+  "topic_recall@5": 0.8416666666666667,
+  "hit@3_by_tag": {
+   "paraphrase": 0.861,
+   "keyword": 0.889,
+   "fact": 1.0,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9681318681318681,
+  "gate_best_threshold": 0.6889594793319702,
+  "gate_balanced_acc": 0.921978021978022,
+  "in_scope_score_min/median": [
+   0.606,
+   0.769
+  ],
+  "oos_score_median/max": [
+   0.553,
+   0.741
+  ],
+  "failures": [
+   {
+    "id": "g004",
+    "query": "my ID document keeps getting rejected",
+    "expected": [
+     "I'm unable to verify my identity"
+    ],
+    "got": [
+     "Unsupported token or network rejections | ",
+     "Card customisation | ",
+     "Difficulty with selfie authentication | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Trading customer support | ",
+     "I sent a transfer to the wrong Revolut customer | ",
+     "Met someone new online? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | ",
+     "I can't send a transfer or create a recipient | ",
+     "I want to cancel my transfer to a card | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | ",
+     "Sending and requesting money with a payment link | ",
+     "Requesting money with a payment link | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "ChatGPT | ",
+     "Promotional and free trials | ",
+     "Sending paid plan gifts | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "How do I access a partner benefit? | ",
+     "What are partner benefits? | ",
+     "Freeletics | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Reactivate a card | ",
+     "Lost or stolen device | ",
+     "Card security settings | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "Card payment fees and limits | ",
+     "Plus plan | ",
+     "Premium plan | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | ",
+     "My single-use virtual card isn't working | ",
+     "How do I use a Revolut virtual card? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "Card customisation | ",
+     "My card was stolen. What should I do? | ",
+     "Maximum active cards | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g061",
+    "query": "the shop hasn't refunded me",
+    "expected": [
+     "Problems with a refund"
+    ],
+    "got": [
+     "I want to cancel a bank transfer | ",
+     "Dispute process and timelines | ",
+     "Why has my card payment been reverted? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency will I be charged in? | ",
+     "How does converting cryptocurrency to fiat currency work? | ",
+     "Download an account statement for a specific currency | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Getting started with Revolut | ",
+     "Where you can sign up for Revolut | ",
+     "Revolut - Kids & Teens Referrals | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g088",
+    "query": "how long does it take for a transfer to another bank to arrive",
+    "expected": [
+     "Timeframes for transfers"
+    ],
+    "got": [
+     "My beneficiary has not received my card transfer | ",
+     "Why is my incoming transfer pending? | ",
+     "Locate outbound transfer sent from Revolut | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "What if I don't have enough money in my bills Pocket? | ",
+     "Difficulty adding money with an easy bank transfer | ",
+     "Why your card top-ups may be blocked | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Someone wants to give you a lot of money? | ",
+     "Download transaction or top-up statement | ",
+     "What currency account details are available for me? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Spare change round ups | ",
+     "Report a fraudulent ATM withdrawal | ",
+     "Report a fraudulent transfer | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g129",
+    "query": "upgrade to premium",
+    "expected": [
+     "Upgrade my plan",
+     "Premium plan"
+    ],
+    "got": [
+     "Standard plan | ",
+     "Order a Joint account card | ",
+     "What if I upgrade, downgrade, or cancel my subscription? | "
+    ],
+    "first_rel_rank": 4
+   }
+  ]
+ },
+ "topic| bge-base-en-v1.5      | hybrid+rerank": {
+  "n_in_scope": 130,
+  "n_oos": 14,
+  "hit@1": 0.7153846153846154,
+  "hit@3": 0.8615384615384616,
+  "hit@5": 0.9230769230769231,
+  "mrr": 0.7928205128205128,
+  "ndcg@5": 0.7476735647119186,
+  "topic_recall@5": 0.833974358974359,
+  "hit@3_by_tag": {
+   "paraphrase": 0.861,
+   "keyword": 0.889,
+   "fact": 1.0,
+   "typo": 0.667
+  },
+  "oos_auroc": 0.9631868131868132,
+  "gate_best_threshold": 0.6386498212814331,
+  "gate_balanced_acc": 0.9065934065934066,
+  "in_scope_score_min/median": [
+   0.551,
+   0.722
+  ],
+  "oos_score_median/max": [
+   0.514,
+   0.69
+  ],
+  "failures": [
+   {
+    "id": "g004",
+    "query": "my ID document keeps getting rejected",
+    "expected": [
+     "I'm unable to verify my identity"
+    ],
+    "got": [
+     "Unsupported token or network rejections | ",
+     "Card customisation | ",
+     "Difficulty with selfie authentication | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g009",
+    "query": "I want to talk to a real person at customer support",
+    "expected": [
+     "How to contact Revolut Support"
+    ],
+    "got": [
+     "Trading customer support | ",
+     "I sent a transfer to the wrong Revolut customer | ",
+     "Met someone new online? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g015",
+    "query": "I created two accounts by mistake",
+    "expected": [
+     "Duplicate account"
+    ],
+    "got": [
+     "Feeling pressured or threatened? | ",
+     "I can't send a transfer or create a recipient | ",
+     "I want to cancel my transfer to a card | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g018",
+    "query": "how do I change my username tag for sending money",
+    "expected": [
+     "Change my Revtag"
+    ],
+    "got": [
+     "More help with sending money via a payment link | ",
+     "Sending and requesting money with a payment link | ",
+     "Sending money from Revolut to a bank account | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g021",
+    "query": "how do I go back to the free plan",
+    "expected": [
+     "Downgrading your paid plan"
+    ],
+    "got": [
+     "ChatGPT | ",
+     "Promotional and free trials | ",
+     "Sending paid plan gifts | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g024",
+    "query": "is there a meditation app included in my plan",
+    "expected": [
+     "Headspace"
+    ],
+    "got": [
+     "How do I access a partner benefit? | ",
+     "What are partner benefits? | ",
+     "Freeletics | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g041",
+    "query": "how do I temporarily lock my card",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Reactivate a card | ",
+     "Lost or stolen device | ",
+     "Card security settings | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g042",
+    "query": "I want to cap how much I spend per month on my card",
+    "expected": [
+     "Setting a monthly spending limit"
+    ],
+    "got": [
+     "Card payment fees and limits | ",
+     "Plus plan | ",
+     "Premium plan | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g046",
+    "query": "what is a disposable card for online shopping",
+    "expected": [
+     "What is a virtual card?",
+     "Creating a virtual card"
+    ],
+    "got": [
+     "How does Revolut protect me against fraud? | ",
+     "My single-use virtual card isn't working | ",
+     "How do I use a Revolut virtual card? | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g047",
+    "query": "my card is about to expire how do I get a new one",
+    "expected": [
+     "What should I do if my card is expiring soon?"
+    ],
+    "got": [
+     "Card customisation | ",
+     "My card was stolen. What should I do? | ",
+     "Maximum active cards | "
+    ],
+    "first_rel_rank": 5
+   },
+   {
+    "id": "g061",
+    "query": "the shop hasn't refunded me",
+    "expected": [
+     "Problems with a refund"
+    ],
+    "got": [
+     "I want to cancel a bank transfer | ",
+     "Dispute process and timelines | ",
+     "Why has my card payment been reverted? | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g068",
+    "query": "how do I convert pounds to euros in the app",
+    "expected": [
+     "How do I exchange money?",
+     "Currency exchange fees and limits"
+    ],
+    "got": [
+     "What currency will I be charged in? | ",
+     "How does converting cryptocurrency to fiat currency work? | ",
+     "Download an account statement for a specific currency | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g075",
+    "query": "how can my 14 year old get a revolut account",
+    "expected": [
+     "How to open a Revolut - Kids & Teens account",
+     "Managing a Revolut - Kids & Teens account"
+    ],
+    "got": [
+     "Getting started with Revolut | ",
+     "Where you can sign up for Revolut | ",
+     "Revolut - Kids & Teens Referrals | "
+    ],
+    "first_rel_rank": 4
+   },
+   {
+    "id": "g088",
+    "query": "how long does it take for a transfer to another bank to arrive",
+    "expected": [
+     "Timeframes for transfers"
+    ],
+    "got": [
+     "My beneficiary has not received my card transfer | ",
+     "Why is my incoming transfer pending? | ",
+     "Locate outbound transfer sent from Revolut | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g091",
+    "query": "my payment to a bank account is stuck",
+    "expected": [
+     "Why is my transfer to a bank account still pending?",
+     "Locate outbound transfer sent from Revolut"
+    ],
+    "got": [
+     "What if I don't have enough money in my bills Pocket? | ",
+     "Difficulty adding money with an easy bank transfer | ",
+     "Why your card top-ups may be blocked | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g092",
+    "query": "which IBAN or account number do I give to someone who wants to pay me",
+    "expected": [
+     "What account details should I use for incoming transfers?"
+    ],
+    "got": [
+     "Someone wants to give you a lot of money? | ",
+     "Download transaction or top-up statement | ",
+     "What currency account details are available for me? | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g125",
+    "query": "how do i frezee my crd",
+    "expected": [
+     "Freeze a card"
+    ],
+    "got": [
+     "Update my tax information | ",
+     "Confirm your personal details again | ",
+     "Add money to your Savings account | "
+    ],
+    "first_rel_rank": null
+   },
+   {
+    "id": "g129",
+    "query": "upgrade to premium",
+    "expected": [
+     "Upgrade my plan",
+     "Premium plan"
+    ],
+    "got": [
+     "Standard plan | ",
+     "Order a Joint account card | ",
+     "What if I upgrade, downgrade, or cancel my subscription? | "
+    ],
+    "first_rel_rank": 4
+   }
+  ]
+ }
+}

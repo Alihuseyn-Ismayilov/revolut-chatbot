@@ -15,7 +15,7 @@ browser -> https://<name>.pages.dev  (static React build)
 
 ## 2. Create the Space
 
-1. https://huggingface.co/new-space -> SDK **Docker** -> Blank -> hardware **CPU basic (free)** -> visibility **Public** (the Pages site must be able to call it).
+1. https://huggingface.co/new-space -> SDK **Gradio** (free; `make_hf_bundle.py` adds an `app.py` that starts the FastAPI server - use **Docker** + the root `Dockerfile` instead if your account offers it) -> hardware **CPU basic (free)** -> visibility **Public** (the Pages site must be able to call it).
 2. Space -> **Settings -> Variables and secrets**:
 
 | Type | Name | Value |
@@ -29,7 +29,7 @@ browser -> https://<name>.pages.dev  (static React build)
 ## 3. Push the code to the Space
 
 ```bash
-python deploy/make_hf_bundle.py                       # creates ./hf_space (no data, no secrets)
+python deploy/make_hf_bundle.py                       # creates ./hf_space (app.py, no data, no secrets)
 git clone https://huggingface.co/spaces/<user>/<space> space_repo
 cp -r hf_space/. space_repo/
 cd space_repo && git add -A && git commit -m "Deploy backend" && git push

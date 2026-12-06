@@ -1,0 +1,14 @@
+.git
+.github
+.env
+web/node_modules
+web/dist
+data/index
+data/cache
+data/processed
+tools
+docs
+eval/results
+__pycache__
+*.pyc
+hf_space

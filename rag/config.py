@@ -34,6 +34,9 @@ SPARSE_WEIGHT = float(os.getenv("SPARSE_WEIGHT", "0.05"))   # BM25 weight (dense
 # tells it to say when the excerpts don't cover the question.
 MIN_SCORE = float(os.getenv("MIN_SCORE", "0.64"))
 
+# Extra browser origins allowed to call the API (comma separated), e.g. your Cloudflare Pages URL.
+ALLOWED_ORIGINS = [o.strip().rstrip("/") for o in os.getenv("ALLOWED_ORIGINS", "").split(",") if o.strip()]
+
 # Optional access code for /api/chat (set it before exposing the app through a public tunnel).
 APP_PASSWORD = os.getenv("APP_PASSWORD", "")
 

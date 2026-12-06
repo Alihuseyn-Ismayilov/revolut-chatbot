@@ -1,4 +1,6 @@
 // Streams a RAG answer from the FastAPI backend (Server-Sent Events over fetch).
+// Same-origin by default; set VITE_API_URL at build time when the API lives elsewhere (e.g. a Hugging Face Space).
+const BASE = (import.meta.env.VITE_API_URL || "").replace(/\/$/, "");
 const getCode = () => {
   try {
     return localStorage.getItem("access-code") || "";
@@ -17,7 +19,7 @@ export const setAccessCode = (c) => {
 
 export async function streamChat(message, history, onEvent, signal) {
   const post = () =>
-    fetch("/api/chat", {
+    fetch(`${BASE}/api/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "X-Access-Code": getCode() },
       body: JSON.stringify({ message, history }),
@@ -48,5 +50,5 @@ export async function streamChat(message, history, onEvent, signal) {
   }
 }
 
-export const getHealth = () => fetch("/api/health").then((r) => r.json());
-export const getSamples = () => fetch("/api/samples").then((r) => r.json());
+export const getHealth = () => fetch(`${BASE}/api/health`).then((r) => r.json());
+export const getSamples = () => fetch(`${BASE}/api/samples`).then((r) => r.json());

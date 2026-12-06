@@ -1,0 +1,50 @@
+# Deploy: Cloudflare Pages (frontend) + Hugging Face Space (backend)
+
+```
+browser -> https://<name>.pages.dev  (static React build)
+                 |  fetch VITE_API_URL
+                 v
+           https://<user>-<space>.hf.space  (FastAPI in Docker, GEMINI_API_KEY as a Space secret)
+```
+
+## 1. Private dataset repo (keeps the scraped text out of public repos)
+
+1. https://huggingface.co/new-dataset -> name `revolut-faq-data`, visibility **Private**.
+2. Upload `scraped_revolut_personal_data.xlsx` to its root (Files -> Add file -> Upload).
+3. https://huggingface.co/settings/tokens -> **New token** -> type *Fine-grained* (or Read) with read access to that dataset. Copy it once.
+
+## 2. Create the Space
+
+1. https://huggingface.co/new-space -> SDK **Docker** -> Blank -> hardware **CPU basic (free)** -> visibility **Public** (the Pages site must be able to call it).
+2. Space -> **Settings -> Variables and secrets**:
+
+| Type | Name | Value |
+|---|---|---|
+| Variable | `DATA_REPO` | `<your-user>/revolut-faq-data` |
+| Variable | `ALLOWED_ORIGINS` | `https://<your-project>.pages.dev` |
+| Secret | `HF_TOKEN` | the read token from step 1 |
+| Secret | `GEMINI_API_KEY` | your (new) Gemini key |
+| Secret | `APP_PASSWORD` | optional access code (leave unset for an open demo) |
+
+## 3. Push the code to the Space
+
+```bash
+python deploy/make_hf_bundle.py                       # creates ./hf_space (no data, no secrets)
+git clone https://huggingface.co/spaces/<user>/<space> space_repo
+cp -r hf_space/. space_repo/
+cd space_repo && git add -A && git commit -m "Deploy backend" && git push
+```
+
+(`git push` asks for your Hugging Face username and an access token with *write* permission.)
+The first build takes ~5-10 minutes: it installs CPU torch, downloads the dataset, builds the vector index and caches the embedding model. When the Space shows **Running**, open `https://<user>-<space>.hf.space/api/health`.
+
+## 4. Point the frontend at it
+
+Cloudflare Pages -> your project -> **Settings -> Variables and secrets** (Production) -> add
+`VITE_API_URL` = `https://<user>-<space>.hf.space` (no trailing slash) -> **Deployments -> Retry deployment**.
+
+## Notes
+
+- Free Spaces sleep after ~48 h idle; the first request after waking takes about a minute.
+- Without `APP_PASSWORD` anyone with the link can use your Gemini free quota; the per-IP rate limit (20/min) and answer cache soften this. When the quota is exhausted the app falls back to retrieval-only answers.
+- The Space is public, but its code is the same MIT code as GitHub; the dataset and keys stay private.

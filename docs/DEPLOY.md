@@ -1,4 +1,8 @@
-# Deploy the backend on Render (free) - `render.yaml`
+# Deploy: Cloudflare Pages (frontend) + Render (backend)
+
+Current production setup: `https://revolut-chatbot.pages.dev` (Pages: root `web`, build `npm run build`, output `dist`, env `NODE_VERSION=20`, `VITE_API_URL=https://revolut-chatbot.onrender.com`) calling `https://revolut-chatbot.onrender.com`.
+
+## Backend on Render (free) - `render.yaml`
 
 The repo contains a Render Blueprint, so the service is created from the repo with one click.
 Render builds from GitHub `main`: it installs CPU torch, downloads the private dataset (needs `DATA_REPO` + `HF_TOKEN`), builds the vector index and starts uvicorn.

@@ -9,6 +9,8 @@
 ![llm](https://img.shields.io/badge/LLM-Gemini%202.5%20Flash%20(free%20tier)-4285f4?logo=google&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+**Live demo:** https://revolut-chatbot.pages.dev (frontend on Cloudflare Pages) - backend API on Render's free tier at https://revolut-chatbot.onrender.com. The demo is access-code protected to save the free Gemini quota; the first request after idle can take about a minute while the free instance wakes up. Deployment steps: [docs/DEPLOY.md](docs/DEPLOY.md).
+
 A retrieval-augmented generation (RAG) chatbot that answers questions about cards, transfers, accounts, plans, crypto and security **only from the public Revolut Help Centre**, and shows the exact sources behind every answer. Everything runs on free tooling: local embeddings, a local vector DB and the Gemini free tier.
 
 <p align="center">

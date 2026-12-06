@@ -41,6 +41,17 @@ subprocess.run([sys.executable, "scripts/fetch_data.py"], check=True)
 
 from server import app  # noqa: E402  (builds the vector index on startup)
 
+# ZeroGPU hardware refuses to start unless a @spaces.GPU function exists. We never use the GPU
+# (CPU embeddings), so register a no-op one when the `spaces` package is present.
+try:
+    import spaces
+
+    @spaces.GPU
+    def _noop():
+        return None
+except Exception:
+    pass
+
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=7860)
 """

@@ -19,7 +19,7 @@ python_version: "3.11"
 app_file: app.py
 pinned: false
 license: mit
-short_description: Unofficial RAG demo over the public Revolut Help Centre (learning only)
+short_description: Unofficial Revolut Help Centre RAG demo (learning only)
 ---
 
 # Revolut Help Assistant - backend API (unofficial)

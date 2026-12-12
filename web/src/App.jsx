@@ -1,6 +1,33 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { getHealth, getSamples, setAccessCode, streamChat } from "./api.js";
+import { endSession, getHealth, getSamples, ping, setAccessCode, streamChat } from "./api.js";
+
+const WAKE_SECS = 60; // typical cold start of the free Render instance
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Specific, human explanation for each way a request can fail.
+async function explain(e) {
+  switch (e.kind) {
+    case "busy":
+      return `Server busy: ${e.active} of ${e.max_active} answer slots are in use and ${e.online} people are online. This is a free server, so it can only write a few answers at once. Nothing is wrong with your question - please try again in a few seconds.`;
+    case "rate":
+      return "You're sending messages too fast (limit: 20 per minute). Please wait a minute and try again.";
+    case "waking":
+      return "The free server is still waking up (it sleeps after 15 minutes without visitors and needs about a minute to start). Please try again in a moment.";
+    case "dropped":
+      return "The connection dropped in the middle of the answer - the server probably timed out or restarted because it is overloaded. Please try again.";
+    case "down":
+      return "The backend didn't wake up in time. The free server may be out of capacity or down. Please try again in a few minutes.";
+    case "network": {
+      const alive = await ping(3000).then(() => true, () => false);
+      return alive
+        ? "Your request didn't get through (network hiccup or the server timed out). Please try again."
+        : "Can't reach the backend: it is asleep, restarting or offline. It normally wakes up within a minute - try again shortly.";
+    }
+    default:
+      return `The backend hit an error (${e.message || "unknown"}). Please try again.`;
+  }
+}
 
 const STORE = "help-assistant-chats-v2";
 const uid = () => Math.random().toString(36).slice(2, 10);
@@ -51,9 +78,10 @@ function Ring({ value }) {
 function Badge({ msg }) {
   if (msg.streaming || !msg.mode) return null;
   const s = msg.ms != null ? (msg.ms / 1000).toFixed(msg.ms < 1000 ? 2 : 1) + "s" : "";
+  const why = { quota: "AI quota reached", timeout: "AI timed out", overloaded: "AI overloaded", empty: "AI returned nothing", nokey: "no AI key" }[msg.warn];
   const map = {
     llm: msg.cached ? { cls: "zap", t: "Instant · from cache" } : { cls: "ai", t: `Gemini · ${s}` },
-    extractive: { cls: "warn", t: "Retrieval only · AI unavailable" },
+    extractive: { cls: "warn", t: `Retrieval only · ${why || "AI unavailable"}` },
     refusal: { cls: "shield", t: msg.cached ? "Out of scope · cached" : "Out of scope" },
     blocked: { cls: "shield", t: "Blocked by safety filter" },
   };
@@ -122,9 +150,15 @@ function Message({ msg, onCite, onOpen, active }) {
           ) : msg.error ? null : (
             <span className="typing">
               <i /> <i /> <i />
+              <em className="stage">{msg.waiting ? "Waking the free server… your question will be sent automatically" : msg.sources ? "Gemini is writing the answer…" : msg.meta ? "Reading the best matches…" : "Searching the Help Centre…"}</em>
             </span>
           )}
         </div>
+        {msg.notice && (
+          <div className="notice">
+            <Svg d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" size={14} /> {msg.notice}
+          </div>
+        )}
         {!msg.streaming && (msg.content || msg.error) && (
           <div className="actions">
             {n > 0 && (
@@ -327,9 +361,83 @@ export default function App() {
     }
   }, [chats]);
 
+  // --- server liveness: wake-up probe + heartbeat (also feeds the "online" badge) ---
+  const [srv, setSrv] = useState({ s: "checking", since: 0, live: null }); // s: checking | up | waking | down
+  const [flash, setFlash] = useState(false); // brief "server is ready" confirmation after a wake-up
+  const [, setTick] = useState(0);
+  const srvRef = useRef("checking");
   useEffect(() => {
+    srvRef.current = srv.s;
+  }, [srv.s]);
+
+  useEffect(() => {
+    let dead = false;
+    let timer;
+    const probe = async () => {
+      clearTimeout(timer);
+      try {
+        const live = await ping(4000);
+        if (dead) return;
+        setSrv((p) => {
+          if (p.s === "waking" || p.s === "down") setFlash(true);
+          return { s: "up", since: 0, live };
+        });
+        timer = setTimeout(probe, 20000); // heartbeat
+      } catch {
+        if (dead) return;
+        setSrv((p) => {
+          const since = p.since || Date.now();
+          return { s: Date.now() - since > 180000 ? "down" : "waking", since, live: p.live };
+        });
+        timer = setTimeout(probe, 3000);
+      }
+    };
+    probe();
+    const onVisible = () => document.visibilityState === "visible" && probe();
+    const onLeave = () => {
+      abortRef.current?.abort(); // stop any in-flight answer so its slot is freed
+      endSession(); // tab closed -> the server drops this session right away
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("pagehide", onLeave);
+    window.addEventListener("pageshow", probe);
+    return () => {
+      dead = true;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("pagehide", onLeave);
+      window.removeEventListener("pageshow", probe);
+    };
+  }, []);
+
+  // countdown re-render while the server is starting; hide the "ready" flash after a moment
+  useEffect(() => {
+    if (srv.s !== "waking" && srv.s !== "down") return;
+    const t = setInterval(() => setTick((n) => n + 1), 1000);
+    return () => clearInterval(t);
+  }, [srv.s]);
+  useEffect(() => {
+    if (!flash) return;
+    const t = setTimeout(() => setFlash(false), 3500);
+    return () => clearTimeout(t);
+  }, [flash]);
+
+  // load samples + health once the backend answers (it may have been asleep at page load)
+  useEffect(() => {
+    if (srv.s !== "up" || health?.ok) return;
     getSamples().then((d) => setSamples(d.questions)).catch(() => {});
-    getHealth().then(setHealth).catch(() => setHealth({ ok: false }));
+    getHealth().then(setHealth).catch(() => {});
+  }, [srv.s, health]);
+
+  // first message while the server sleeps: wait for it instead of failing
+  const waitUp = useCallback(async (signal) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < 150000) {
+      if (signal.aborted) throw Object.assign(new Error("aborted"), { name: "AbortError" });
+      if (srvRef.current === "up") return true;
+      await sleep(1500);
+    }
+    return false;
   }, []);
 
   // cursor-following glow (desktop only)
@@ -403,6 +511,12 @@ export default function App() {
       const ctl = new AbortController();
       abortRef.current = ctl;
       try {
+        if (srvRef.current !== "up") {
+          patchLast(id, (m) => ({ ...m, waiting: true }));
+          const ok = await waitUp(ctl.signal);
+          patchLast(id, (m) => ({ ...m, waiting: false }));
+          if (!ok) throw Object.assign(new Error("down"), { kind: "down" });
+        }
         await streamChat(
           text,
           history,
@@ -411,7 +525,9 @@ export default function App() {
             else if (ev.type === "reset") patchLast(id, (m) => ({ ...m, content: "" }));
             else if (ev.type === "sources") patchLast(id, (m) => ({ ...m, sources: ev.sources }));
             else if (ev.type === "meta") patchLast(id, (m) => ({ ...m, meta: ev }));
-            else if (ev.type === "error") patchLast(id, (m) => ({ ...m, error: ev.text }));
+            else if (ev.type === "notice") patchLast(id, (m) => ({ ...m, notice: ev.text }));
+            else if (ev.type === "warning") patchLast(id, (m) => ({ ...m, warn: ev.code }));
+            else if (ev.type === "error") patchLast(id, (m) => ({ ...m, error: `The backend hit an error while answering: ${ev.text || "unknown"}. Please try again.` }));
             else if (ev.type === "done") patchLast(id, (m) => ({ ...m, streaming: false, mode: ev.mode, ms: ev.ms, cached: ev.cached }));
           },
           ctl.signal
@@ -421,15 +537,17 @@ export default function App() {
           // roll the question back and ask for the code; the question is re-sent after unlocking
           setChats((cs) => cs.map((c) => (c.id === id ? { ...c, messages: c.messages.slice(0, -2) } : c)));
           setGate({ text });
-        } else if (e.name !== "AbortError")
-          patchLast(id, (m) => ({ ...m, error: e.message?.startsWith("You're") ? e.message : "Couldn't reach the assistant. Is the backend running?" }));
+        } else if (e.name !== "AbortError") {
+          const msg = await explain(e);
+          patchLast(id, (m) => ({ ...m, content: m.content && e.kind === "dropped" ? m.content : "", error: msg, waiting: false }));
+        }
       } finally {
-        patchLast(id, (m) => ({ ...m, streaming: false }));
+        patchLast(id, (m) => ({ ...m, streaming: false, waiting: false }));
         setBusy(false);
         abortRef.current = null;
       }
     },
-    [activeId, busy, chat, patchLast]
+    [activeId, busy, chat, patchLast, waitUp]
   );
 
   const newChat = () => {
@@ -451,6 +569,13 @@ export default function App() {
     }
   };
 
+  const left = srv.since ? Math.max(0, WAKE_SECS - Math.floor((Date.now() - srv.since) / 1000)) : WAKE_SECS;
+  const live = srv.live;
+  const liveCls = srv.s === "up" ? (live && live.active >= live.max_active ? "busy" : "ok") : srv.s === "checking" ? "wait" : srv.s === "waking" ? "wait" : "off";
+  const liveText = srv.s === "up" && live ? `${live.online} online${live.active ? ` · ${live.active}/${live.max_active} answering` : ""}` : srv.s === "waking" ? `waking up · ${left}s` : srv.s === "down" ? "offline" : "connecting…";
+  const liveTip = srv.s === "up" && live
+    ? `${live.online} browser tab(s) open right now. ${live.active} of ${live.max_active} answer slots in use. The free server can only write a few answers at once; closing a tab frees its session immediately.`
+    : "Free hosting: the server sleeps after 15 minutes idle and takes about a minute to wake up.";
   const panelMsg = panel != null ? messages[panel.idx] : null;
   const status = health == null ? ["warn", "Connecting…"] : !health.ok ? ["off", "Backend offline"] : health.llm ? ["ok", "Gemini 2.5 Flash · local embeddings"] : ["warn", "Retrieval-only mode (no Gemini key)"];
 
@@ -522,7 +647,27 @@ export default function App() {
             <Svg d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" size={13} />
             Unofficial · for learning only
           </span>
+          <span className={"live " + liveCls} title={liveTip}>
+            <i /> {liveText}
+          </span>
         </header>
+
+        {(srv.s === "waking" || srv.s === "down" || flash) && (
+          <div className={"banner " + (flash && srv.s === "up" ? "ok" : srv.s === "down" ? "bad" : "")} role="status">
+            {flash && srv.s === "up" ? (
+              <b>✓ The server is awake - ask away.</b>
+            ) : srv.s === "down" ? (
+              <>
+                <b>The backend isn't answering.</b> It may be down or out of free capacity. Still retrying every few seconds - you can also reload later.
+              </>
+            ) : (
+              <>
+                <b>Waking up the free server…</b> {left > 0 ? <>about <b className="cd">{left}s</b> left.</> : <>taking a little longer than usual, still trying.</>} Free hosting sleeps after 15 minutes without visitors; the first start takes ~1 minute. Your question will be sent automatically.
+                <span className="prog"><i style={{ width: `${Math.min(100, ((WAKE_SECS - left) / WAKE_SECS) * 100)}%` }} /></span>
+              </>
+            )}
+          </div>
+        )}
 
         <div className="scroll">
           {messages.length === 0 ? (
@@ -550,6 +695,15 @@ export default function App() {
                 {samples.map((q, i) => (
                   <SampleCard key={q} q={q} i={i} onPick={send} />
                 ))}
+              </div>
+              <div className="know rise" style={{ "--d": "650ms" }}>
+                <b>Good to know</b>
+                <ul>
+                  <li>⏱ This runs on a <b>free server</b>: after 15 idle minutes it sleeps, and the first visit takes about a minute to wake it.</li>
+                  <li>👥 It writes only a few answers at the same time. If it's busy you'll see how many slots are taken - just retry.</li>
+                  <li>⚡ A question that was asked before is answered instantly from cache.</li>
+                  <li>🚪 Closing the tab ends your session straight away.</li>
+                </ul>
               </div>
               <p className="legal rise" style={{ "--d": "700ms" }}>
                 This is an independent educational project. It is <b>not affiliated with, endorsed by or connected to Revolut</b>. Answers can be wrong or outdated - check the official Help Centre. Never share card numbers, PINs or passwords here.

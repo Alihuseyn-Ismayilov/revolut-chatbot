@@ -39,12 +39,33 @@ def _get_client():
     global _client
     if _client is None:
         from google import genai
-        _client = genai.Client(api_key=C.GEMINI_API_KEY)
+        from google.genai import types
+        _client = genai.Client(api_key=C.GEMINI_API_KEY, http_options=types.HttpOptions(timeout=30_000))  # ms
     return _client
 
 
 def llm_available() -> bool:
     return bool(C.GEMINI_API_KEY)
+
+
+class EmptyAnswer(RuntimeError):
+    """Gemini returned no text (overload, truncation or its safety filter)."""
+
+
+def classify_error(e: Exception) -> str:
+    """Map an LLM failure to a short code the UI turns into a specific message."""
+    s = f"{type(e).__name__} {e}".lower()
+    if "no gemini_api_key" in s:
+        return "nokey"
+    if "429" in s or "resource_exhausted" in s or "quota" in s or "rate limit" in s:
+        return "quota"
+    if "timeout" in s or "timed out" in s or "deadline" in s:
+        return "timeout"
+    if "503" in s or "500" in s or "unavailable" in s or "overloaded" in s or "connect" in s:
+        return "overloaded"
+    if isinstance(e, EmptyAnswer) or "safety" in s or "blocked" in s:
+        return "empty"
+    return "error"
 
 
 def build_prompt(question: str, chunks: list[dict], history: list[dict]) -> str:

@@ -43,6 +43,7 @@ class BM25:
         self.avg = self.dl.mean()
         df = Counter(t for d in docs for t in set(d))
         n = len(docs)
+        self.df = df
         self.idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
 
     def scores(self, query: list[str]) -> np.ndarray:

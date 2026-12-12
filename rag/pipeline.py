@@ -15,7 +15,19 @@ OUT_OF_SCOPE_MSG = (
     "crypto, security or investing. I couldn't find anything about that in the Help Centre. "
     "Try rephrasing, or ask me something like *\"How do I freeze my card?\"*."
 )
-LLM_DOWN_NOTE = "\n\n_(AI answer generation is unavailable right now, so this is the closest Help Centre entry.)_"
+_NOTE_TAIL = " This is the closest Help Centre entry instead.)_"
+LLM_DOWN_NOTES = {
+    "quota": "\n\n_(The free Gemini quota is used up for now, so the AI can't write an answer." + _NOTE_TAIL,
+    "timeout": "\n\n_(Gemini took too long to reply - the free tier can be slow when many people use it. Please try again." + _NOTE_TAIL,
+    "overloaded": "\n\n_(Gemini is overloaded or unreachable right now." + _NOTE_TAIL,
+    "empty": "\n\n_(Gemini returned no answer (overload or its safety filter)." + _NOTE_TAIL,
+    "nokey": "\n\n_(No Gemini key is configured on this server." + _NOTE_TAIL,
+    "error": "\n\n_(AI answer generation is unavailable right now." + _NOTE_TAIL,
+}
+_RARE_DF = 8          # a product word found in <= this many Help Centre rows counts as "barely covered"
+# Financial-product words people ask about that a payments Help Centre may not document. Only flagged when the data
+# really is thin on them (document frequency check) and none of the retrieved chunks mention them.
+_WATCH = {"loan", "mortgage", "overdraft", "borrow", "lend", "lending", "pension", "payday", "credit score", "annuity"}
 
 _FOLLOWUP = re.compile(r"^(and|but|also|what about|how about|why|so|then|ok|okay)\b|\b(it|that|this|they|them|those|these|there)\b", re.I)
 
@@ -53,6 +65,19 @@ class RagPipeline:
         if q != question:
             conf = max(conf, self.retriever.top_dense_score(question))
         return q, conf, self.retriever.search(q, k)
+
+    def _thin_terms(self, question: str, chunks: list[dict]) -> list[str]:
+        """Question words that the knowledge base barely covers and that none of the top chunks mention."""
+        from .retriever import tokenize
+        bm = self.retriever.bm25
+        seen = {t for c in chunks for t in tokenize(c["text"])}
+        out = []
+        for w in re.findall(r"[a-z]{4,}", question.lower()):
+            t = tokenize(w)
+            if w.rstrip("s") in _WATCH or w in _WATCH:
+                if t and bm.df.get(t[0], 0) <= _RARE_DF and t[0] not in seen and w not in out:
+                    out.append(w)
+        return out[:2]
 
     def stream(self, question: str, history: list[dict] | None = None) -> Iterator[dict]:
         """Yields events; the last is always `done` (with mode, latency and a cached flag)."""
@@ -93,6 +118,9 @@ class RagPipeline:
         yield emit({"type": "meta", "retrieval_query": q, "confidence": conf, "in_scope": True})
         sources = [_public(c) for c in chunks]
         yield emit({"type": "sources", "sources": sources})
+        if (missing := self._thin_terms(question, chunks)):
+            terms = ", ".join(f"“{t}”" for t in missing)
+            yield emit({"type": "notice", "text": f"The Help Centre data I have barely covers {terms}, so the sources below are only loosely related."})
         mode, text, held = "llm", "", ""
         try:
             if not llm.llm_available():
@@ -115,7 +143,9 @@ class RagPipeline:
             if held and not refused:
                 text += held
                 yield {"type": "token", "text": held}
-            if refused or not text.strip():          # model declined (or Gemini's safety filter blocked it)
+            if not refused and not text.strip():     # no text at all = Gemini overload/safety block, not a real refusal
+                raise llm.EmptyAnswer("empty response")
+            if refused:                              # the model itself declined (off-topic / injection)
                 yield emit({"type": "reset"})
                 yield emit({"type": "sources", "sources": []})
                 yield emit({"type": "token", "text": OUT_OF_SCOPE_MSG})
@@ -126,11 +156,12 @@ class RagPipeline:
             events.append({"type": "token", "text": text})
         except Exception as e:  # quota, network, safety block, missing key ...
             yield {"type": "reset"}                  # drop any partial LLM text already streamed
-            yield {"type": "token", "text": llm.extractive_answer(chunks) + LLM_DOWN_NOTE}
-            yield {"type": "warning", "text": f"{type(e).__name__}: {str(e)[:200]}"}
-            yield {"type": "done", "mode": "extractive", "ms": ms(), "cached": False}
+            code = llm.classify_error(e)
+            yield {"type": "token", "text": llm.extractive_answer(chunks) + LLM_DOWN_NOTES.get(code, LLM_DOWN_NOTES["error"])}
+            yield {"type": "warning", "code": code, "text": f"{type(e).__name__}: {str(e)[:200]}"}
+            yield {"type": "done", "mode": "extractive", "code": code, "ms": ms(), "cached": False}
             return
-        if standalone:
+        if standalone and re.search(r"\[\d{1,2}\]", text):   # cache only grounded, cited answers (never "no info" ones)
             self.cache.put(question, {"mode": mode, "events": events})
         yield {"type": "done", "mode": mode, "ms": ms(), "cached": False}
 
